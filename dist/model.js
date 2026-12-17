@@ -2,6 +2,7 @@ import { LANGUAGES, PARTS, getWord, searchWords, legacyConcept, alphabet, initia
 import { conjugations, sentences } from './grammar.js';
 import { t } from './i18n.js';
 import { NUMBER_MODES, randomSeed } from './numeracy.js';
+import { MAX_GRAPHICS_CHARS, validateGraphics, validateDesign, makeDesignElement, remapBookGraphics, copyDesignGraphics } from './custom-pages.js';
 
 export const STORAGE_KEY='little-pages-studio-v1';
 export const BLOCK_TYPES=['hero','words','trace','find','draw','text','translate','match','sentence','conjugate','sort','count','numbers'];
@@ -36,8 +37,13 @@ export function makeBlock(type,p={letter:'A',language:'en',kind:'letter'}){
   return b;
 }
 export function makePage(letter='A',options={}){
-  const {language='en',languages=Object.keys(LANGUAGES),blank=false,kind='letter',template=''}=options;
+  const {language='en',languages=Object.keys(LANGUAGES),blank=false,kind='letter',template='',designTemplate='blank'}=options;
   const p={id:uid(),letter,kind:template==='numbers'?'activity':kind,title:'',language,languages:[...new Set([language,...languages])],theme:'lavender',imageStyle:'color',template,blocks:[]};
+  if(kind==='custom'){
+    Object.assign(p,{background:designTemplate==='cover'?'#eee8fa':'#ffffff',designTemplate,elements:[]});
+    if(designTemplate==='cover')p.elements=[{...makeDesignElement('shape',{shape:'ellipse'}),x:12,y:12,width:76,height:52,fill:'#f9e6dc'}, {...makeDesignElement('text',{text:t(language,'coverTitle')}),x:10,y:24,width:80,height:22,fontSize:54}, {...makeDesignElement('text',{text:t(language,'coverSubtitle')}),x:16,y:65,width:68,height:12,fontSize:24,bold:false}];
+    return p;
+  }
   p.blocks=blank?[]:(template==='numbers'?['numbers']:kind==='letter'?['hero','words','trace']:['translate','sentence']).map(type=>makeBlock(type,p));
   return p;
 }
@@ -48,10 +54,10 @@ export function makeBook(title,language='en',languages=Object.keys(LANGUAGES)){
 export function makeState(){const b=makeBook('My first ABC');return {schemaVersion:2,uiLocale:'en',books:[b],activeBookId:b.id,activePageId:b.pages[0].id};}
 export function activeBook(state){return state.books.find(b=>b.id===state.activeBookId)||state.books[0];}
 export function activePage(state){const b=activeBook(state);return b.pages.find(p=>p.id===state.activePageId)||b.pages[0];}
-export function pageTitle(p){return p.title||t(p.language,p.template==='numbers'?'numberPage':p.kind==='letter'?'letterPage':'activityPage',{letter:p.letter});}
+export function pageTitle(p){return p.title||t(p.language,p.kind==='custom'?(p.designTemplate==='cover'?'coverPage':'customPage'):p.template==='numbers'?'numberPage':p.kind==='letter'?'letterPage':'activityPage',{letter:p.letter});}
 export function sectionTitle(b,p){const key={hero:'heroHeading',words:'wordsHeading',trace:'traceHeading',find:'findHeading',draw:'drawHeading',text:'noteHeading',translate:'translateHeading',match:'matchHeading',sentence:'sentenceHeading',conjugate:'conjugateHeading',sort:'sortHeading',count:'countHeading',numbers:'numberPlay'}[b.type];return b.title||t(p.language,key,{letter:p.letter});}
-export function clonePage(p){const copy=structuredClone(p);copy.id=uid();copy.blocks.forEach(b=>b.id=uid());return copy;}
-export function cloneBook(b,locale='en'){const copy=structuredClone(b);copy.id=uid();copy.title=`${b.title.slice(0,105)} (${t(locale,'copy')})`;copy.pages=b.pages.map(clonePage);return copy;}
+export function clonePage(p){const copy=structuredClone(p);copy.id=uid();copy.blocks.forEach(b=>b.id=uid());copy.elements?.forEach(e=>e.id=uid());return copy;}
+export function cloneBook(b,locale='en'){const copy=structuredClone(b);copy.id=uid();copy.title=`${b.title.slice(0,105)} (${t(locale,'copy')})`;copy.pages=b.pages.map(clonePage);remapBookGraphics(copy,uid);return copy;}
 
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9._-]{0,99}$/i.test(id);
 function requireValue(condition){if(!condition)throw new Error('invalidFile');}
@@ -60,9 +66,11 @@ function validateLanguages(languages,primary){requireValue(Array.isArray(languag
 export function validateBooks(books,{catalogIds=null}={}){
   requireValue(Array.isArray(books)&&books.length>=1&&books.length<=100);
   const ids=new Set();const unique=id=>{requireValue(validId(id)&&!ids.has(id));ids.add(id);};
+  let graphicChars=0;
   for(const b of books){
     unique(b.id);requireValue(validText(b.title,120)&&b.title.trim()&&validText(b.childName,60)&&['a4','letter'].includes(b.paper));validateLanguages(b.languages,b.language);
     requireValue(b.isTemplate===undefined||typeof b.isTemplate==='boolean');
+    graphicChars+=validateGraphics(b,unique);requireValue(graphicChars<=MAX_GRAPHICS_CHARS);
     requireValue(Array.isArray(b.customWords)&&b.customWords.length<=1000);
     const customIds=new Set();
     for(const w of b.customWords){
@@ -71,9 +79,11 @@ export function validateBooks(books,{catalogIds=null}={}){
     }
     requireValue(Array.isArray(b.pages)&&b.pages.length>=1&&b.pages.length<=100);
     for(const p of b.pages){
-      unique(p.id);requireValue(['letter','activity'].includes(p.kind)&&validText(p.title,120)&&Object.hasOwn(themes,p.theme)&&alphabet(p.language).includes(p.letter));validateLanguages(p.languages,p.language);
+      unique(p.id);requireValue(['letter','activity','custom'].includes(p.kind)&&validText(p.title,120)&&Object.hasOwn(themes,p.theme)&&alphabet(p.language).includes(p.letter));validateLanguages(p.languages,p.language);
       requireValue((p.imageStyle===undefined||['color','outline'].includes(p.imageStyle))&&(p.template===undefined||['','numbers'].includes(p.template)));
       requireValue(Array.isArray(p.blocks)&&p.blocks.length<=30);
+      if(p.kind==='custom'){validateDesign(p,b,unique);continue;}
+      requireValue(p.elements===undefined&&p.background===undefined&&p.designTemplate===undefined);
       for(const s of p.blocks){
         unique(s.id);requireValue(BLOCK_TYPES.includes(s.type)&&validText(s.title,200));
         if(['words','translate','match','sort','count','numbers'].includes(s.type)){
@@ -134,6 +144,7 @@ export function exportBackup(book){return {format:'little-pages',version:2,expor
 export function copyPageToBook(sourcePage,sourceBook,destination){
   requireValue(destination.pages.length<100);
   const p=clonePage(sourcePage),map=new Map();
+  copyDesignGraphics(p,sourceBook,destination,uid);
   for(const s of p.blocks)for(const id of s.wordIds||[]){
     if(!id.startsWith('custom.')||map.has(id))continue;
     const original=sourceBook.customWords.find(w=>w.id===id);if(!original)throw new Error('invalidFile');

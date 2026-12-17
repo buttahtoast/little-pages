@@ -129,6 +129,20 @@
 @media(max-width:650px){.geo-zoom-controls{gap:7px}.geo-zoom-controls>.geo-zoom-reset{max-width:160px}.geo-zoom-value{min-width:56px}}
 .template-intro{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:30px;align-items:center;padding:28px 32px;margin:0 0 42px;background:linear-gradient(120deg,#eef4e9,#f4eef9);border:1px solid #e1e7d9;border-radius:18px}.template-intro h2{font:800 27px/1.3 Nunito,sans-serif;color:#6b527d;margin:8px 0 10px}.template-intro p{font-size:13px;line-height:1.8;color:#7e7087;max-width:600px;margin:0 0 18px}.template-alphabet-art>span{display:block;text-align:center;font:800 42px/1.4 Nunito,sans-serif;color:#8d75a9}.template-alphabet-art i{font-style:normal;color:#b6a6c6;font-size:28px}.template-alphabet-art>div{display:flex;justify-content:center;gap:18px;margin-top:10px}.template-alphabet-art svg{width:80px;height:80px}.template-alphabet-art .emoji-art{display:inline-block;font-size:68px;line-height:80px;width:80px;text-align:center}.saved-templates{margin-top:48px}.templates-help,.templates-empty{font-size:13px;line-height:1.8;color:#887792}.templates-help{margin:-6px 0 22px}.templates-empty{padding:24px;border:1px dashed #dacde4;border-radius:12px;background:#fcfaff}.template-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.template-card-actions .button{font-size:11px;min-height:44px}.template-card-actions .text-link{font-size:11px;min-height:44px}.selected-book-template{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#f4f7ef;border:1px solid #e3e9db;border-radius:12px;padding:15px;margin:20px 0}.selected-book-template>span{display:flex;flex-direction:column;gap:5px}.selected-book-template small{font-size:10px;color:#819174}.selected-book-template b{font:750 15px/1.5 Nunito,sans-serif;color:#6a7e5c}.selected-book-template .text-link{font-size:11px;min-height:44px;flex-shrink:0}.book-template-toggle{display:flex;align-items:flex-start;gap:12px;padding:16px;margin:22px 0 8px;border:1px solid #e2d8e9;border-radius:12px;background:#faf7fd;cursor:pointer}.book-template-toggle input{width:18px;height:18px;margin:3px 0 0;flex-shrink:0;accent-color:#8770bd}.book-template-toggle span{display:flex;flex-direction:column;gap:6px}.book-template-toggle b{font-size:13px;line-height:1.6;color:#735a86}.book-template-toggle small,.template-language-note{font-size:12px;line-height:1.8;color:#8a7b94}.template-choices{display:grid;gap:12px;margin-top:24px}.template-choices>button{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid #e2d9e9;border-radius:12px;background:#fcfaff;text-align:left;min-height:80px}.template-choices>button:hover{background:#f2ecf8;border-color:#b49ac6}.template-choices>button>b{font:800 25px/1.2 Nunito,sans-serif;color:#957db1;min-width:65px;text-align:center}.template-choices>button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.template-choices strong{font-size:15px;line-height:1.5;color:#735a86;overflow-wrap:anywhere}.template-choices small{font-size:12px;line-height:1.8;color:#8a7b94}.editing-template-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:#f1eaf9;color:#735a86;font-size:12px;flex-shrink:0}.editing-template-note button{padding:9px 12px;min-height:44px;border:1px solid #d7c7e3;border-radius:8px;background:white;color:#735a86}.saved-template-card .cover-title{overflow-wrap:anywhere}
 @media(max-width:650px){.template-intro{grid-template-columns:1fr;gap:15px;padding:23px;margin-bottom:30px}.template-alphabet-art{display:flex;align-items:center;justify-content:center;gap:14px}.template-alphabet-art>span{font-size:29px;white-space:nowrap}.template-alphabet-art>div{margin:0;gap:8px}.template-alphabet-art svg{width:47px;height:47px}.template-alphabet-art .emoji-art{font-size:40px;line-height:47px;width:47px}.template-intro h2{font-size:24px}.template-intro p,.templates-help,.templates-empty{font-size:12px}.saved-templates{margin-top:35px}.saved-templates .book-grid{grid-template-columns:1fr}.saved-template-card .book-cover{height:250px}.selected-book-template{gap:10px;padding:12px}.selected-book-template b{font-size:13px}.selected-book-template .text-link{font-size:10px;max-width:90px;white-space:normal}.template-choices>button{padding:15px;gap:12px}.template-choices>button>b{min-width:48px;font-size:20px}.editing-template-note{font-size:11px;padding:8px 16px}.editing-template-note button{font-size:11px}.template-card-actions{justify-content:space-between}}
+
+/* Free page designs share one proportional canvas across editing and print. */
+.custom-page{position:relative;display:block;width:640px;height:var(--design-height);min-height:0;padding:0;overflow:hidden;container-type:inline-size;isolation:isolate}
+.design-item{position:absolute;box-sizing:border-box;touch-action:none;cursor:move;outline:2px solid transparent;outline-offset:3px;user-select:none}
+.design-item>img,.design-shape,.design-text{width:100%;height:100%;box-sizing:border-box}.design-item>img{display:block;pointer-events:none}.design-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.design-shape{pointer-events:none}
+.design-item:focus-visible,.design-selected{outline-color:#9476c9}.design-resize{position:absolute;right:-13px;bottom:-13px;width:28px;height:28px;min-width:28px;min-height:28px;display:grid;place-items:center;border:2px solid white;border-radius:7px;background:#8062ad;color:white;box-shadow:0 1px 5px #55406b55;cursor:nwse-resize;font:18px sans-serif;touch-action:none;z-index:1}
+.design-empty{position:absolute;inset:25% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed #ded2e9;border-radius:18px;color:#9276a8;pointer-events:none}.design-empty b{font:800 28px Nunito,sans-serif}.design-empty p{font-size:15px;max-width:260px;line-height:1.6}
+.design-add-tools{display:flex;flex-direction:column;gap:10px}.design-shape-tools{display:flex;gap:8px;flex-wrap:wrap}.design-shape-tools>*{flex:1}.design-shape-tools label{display:flex;align-items:center;gap:7px;font-size:12px}.design-upload{position:relative;cursor:pointer}.design-upload input{position:absolute;width:1px;height:1px;opacity:0}.design-upload:focus-within{outline:3px solid #9476c9;outline-offset:3px}
+.design-dimensions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.design-field{display:flex;flex-direction:column;gap:7px;margin:14px 0;font-size:11px;color:#725c83;min-width:0}.design-field input[type=color]{width:100%;height:36px;padding:3px;border:1px solid #e1d7e8;border-radius:7px;background:white}.design-dimensions .design-field{margin:4px 0}.design-arrange{display:grid;grid-template-columns:1fr 1fr;gap:8px}.design-arrange .button{font-size:11px;white-space:normal}.design-inspector textarea{width:100%;min-height:100px;resize:vertical}.design-graphics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.design-graphics>div{position:relative}.design-graphics button{width:100%;border:1px solid #e9e0ef;border-radius:8px;padding:7px;background:white}.design-graphics img{width:100%;height:70px;object-fit:contain}.design-graphics span{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.design-graphics .design-remove-graphic{position:absolute;right:2px;top:2px;width:25px;height:25px;padding:0;background:#fff6f3}.design-layers{display:flex;flex-direction:column;gap:6px;margin:12px 0 20px}.design-layers>button{display:flex;align-items:center;gap:8px;text-align:left;min-height:42px;padding:9px;border:1px solid #eee6f3;border-radius:8px;background:white}.design-layers>button[aria-pressed=true]{background:#eee8fa;border-color:#b99fd4}.design-layers>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}.design-layers .icon{width:15px;flex-shrink:0}.design-sidebar .small-label{margin-top:22px}
+.custom-thumbnail{padding:0!important;aspect-ratio:var(--thumbnail-ratio);height:auto!important;overflow:hidden}.custom-thumbnail>.custom-page{width:100%;height:100%;position:absolute;inset:0;box-shadow:none;border:0}.custom-thumbnail{position:relative}.design-page-choices>button{min-height:170px}.design-cover-preview{background:#eee8fa;color:#9476c9;border-radius:4px 13px 13px 4px;display:grid;place-items:center;font:800 30px Nunito,sans-serif;width:80px;height:105px;margin:0 auto 12px}.design-blank-preview{background:white;border:2px dashed #d4c4e2;display:grid;place-items:center;color:#ac90c3;width:80px;height:105px;margin:0 auto 12px;font-size:30px}.page-type-tabs{flex-wrap:wrap}
+@media(max-width:900px){.design-inspector .inspector-content{display:block}.design-inspector .inspector-group{width:100%}.design-sidebar .sidebar-content{overflow-y:auto}}
+@media(max-width:650px){.design-sidebar .sidebar-content{display:block;max-height:none}.design-sidebar .panel-heading{display:block}.design-sidebar .panel-heading h2{font-size:18px}.design-sidebar .panel-heading p{font-size:11px}.design-sidebar .small-label{display:block}.design-add-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.design-shape-tools{grid-column:1/-1}.design-graphics{grid-template-columns:repeat(4,1fr)}.design-layers{flex-direction:row;overflow-x:auto}.design-layers>button{min-width:120px;max-width:160px}.design-sidebar .property-hint{font-size:10px}.design-sidebar .storage-note{display:none}.design-inspector .inspector-content{padding:0 18px 18px}.design-resize{width:32px;height:32px;right:-15px;bottom:-15px}.design-dimensions{grid-template-columns:1fr 1fr}}
+@media print{.custom-page{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;break-inside:avoid!important;page-break-inside:avoid!important;display:block!important;padding:0!important;overflow:hidden!important;outline:none!important}#print-root[data-paper=letter] .custom-page{width:215.9mm!important;height:279.4mm!important;min-height:279.4mm!important;max-height:279.4mm!important}.design-item{outline:none!important}.design-resize,.design-empty{display:none!important}}
+.library-design-cover{display:block;height:100%;max-width:100%;position:relative}.library-design-cover>.custom-page{width:100%;height:100%;box-shadow:none}.book-cover:has(.library-design-cover){padding:0}
 </style>
   <script type="module">const __modules=Object.create(null);
 __modules["data/lexicon.js"]=(()=>{
@@ -815,6 +829,63 @@ __modules["i18n.js"]=(()=>{
 const {LANGUAGES}=__modules["vocabulary.js"];
 // key | English | Deutsch | Italiano | Français | Español
 const rows = `
+customPages|Custom pages|Eigene Seiten|Pagine personalizzate|Pages personnalisées|Páginas personalizadas
+customLearningHint|Choose a learning page to add word sections. Custom pages use free text, shapes and your pictures.|Wähle eine Lernseite für Wortabschnitte. Eigene Seiten nutzen freie Texte, Formen und deine Bilder.|Scegli una pagina didattica per le sezioni di parole. Le pagine libere usano testi, forme e immagini tue.|Choisissez une page d’apprentissage pour les sections de mots. Les pages libres utilisent du texte, des formes et vos images.|Elige una página de aprendizaje para añadir secciones de palabras. Las páginas libres usan texto, formas y tus imágenes.
+customPage|Free design page|Freie Gestaltungsseite|Pagina a composizione libera|Page à créer librement|Página de diseño libre
+coverPage|Book cover|Buchcover|Copertina|Couverture|Portada
+customPagesHint|Create a cover or design a whole page with your own pictures and words.|Gestalte ein Cover oder eine ganze Seite mit eigenen Bildern und Texten.|Crea una copertina o un’intera pagina con immagini e testi tuoi.|Créez une couverture ou une page entière avec vos images et vos textes.|Crea una portada o una página completa con tus imágenes y textos.
+coverTitle|My little book|Mein kleines Buch|Il mio piccolo libro|Mon petit livre|Mi pequeño libro
+coverSubtitle|Made for little discoveries|Für kleine Entdeckungen|Per piccole scoperte|Pour de petites découvertes|Para pequeños descubrimientos
+designTools|Your page, your ideas|Deine Seite, deine Ideen|La tua pagina, le tue idee|Votre page, vos idées|Tu página, tus ideas
+designHint|Drag to move, use the corner to resize. Arrow keys move; Shift moves farther. Use the settings for precise placement.|Zum Verschieben ziehen, an der Ecke die Größe ändern. Pfeiltasten verschieben; mit Umschalt weiter. Die Einstellungen erlauben genaue Positionen.|Trascina per spostare e usa l’angolo per ridimensionare. Le frecce spostano; Maiusc aumenta il passo. Usa le impostazioni per posizioni precise.|Glissez pour déplacer et utilisez le coin pour redimensionner. Les flèches déplacent ; Maj augmente le pas. Les réglages permettent un placement précis.|Arrastra para mover y usa la esquina para cambiar el tamaño. Las flechas mueven; Mayús aumenta el paso. Usa los ajustes para colocar con precisión.
+addDesignText|Add text|Text hinzufügen|Aggiungi testo|Ajouter du texte|Añadir texto
+addDesignRectangle|Rectangle|Rechteck|Rettangolo|Rectangle|Rectángulo
+addDesignEllipse|Oval|Oval|Ovale|Ovale|Óvalo
+uploadGraphic|Upload a picture|Bild hochladen|Carica un’immagine|Importer une image|Subir una imagen
+graphicLibrary|Your pictures · tap to reuse|Deine Bilder · zum Wiederverwenden antippen|Le tue immagini · tocca per riutilizzarle|Vos images · touchez pour réutiliser|Tus imágenes · toca para reutilizar
+graphicInvalid|Choose a PNG, JPEG or WebP picture up to 20 MB and 40 megapixels.|Wähle ein PNG-, JPEG- oder WebP-Bild bis 20 MB und 40 Megapixel.|Scegli un’immagine PNG, JPEG o WebP fino a 20 MB e 40 megapixel.|Choisissez une image PNG, JPEG ou WebP de 20 Mo et 40 mégapixels maximum.|Elige una imagen PNG, JPEG o WebP de hasta 20 MB y 40 megapíxeles.
+graphicBudget|Picture storage is full. Reuse a picture or remove unused pictures from your picture library.|Der Bildspeicher ist voll. Verwende ein Bild erneut oder entferne ungenutzte Bilder aus deiner Bildersammlung.|Lo spazio per le immagini è pieno. Riutilizza un’immagine o rimuovi quelle inutilizzate dalla raccolta.|L’espace des images est plein. Réutilisez une image ou retirez les images inutilisées de votre bibliothèque.|El espacio para imágenes está lleno. Reutiliza una imagen o elimina las que no uses de tu biblioteca.
+graphicUploading|Preparing your picture…|Dein Bild wird vorbereitet…|Preparazione dell’immagine…|Préparation de votre image…|Preparando tu imagen…
+graphicCancelled|The page changed. Choose the picture again on the page you want.|Die Seite wurde gewechselt. Wähle das Bild auf der gewünschten Seite erneut.|La pagina è cambiata. Scegli di nuovo l’immagine nella pagina desiderata.|La page a changé. Choisissez à nouveau l’image sur la page souhaitée.|La página ha cambiado. Elige de nuevo la imagen en la página que quieras.
+designUploadHint|Pictures are optimized and saved inside your book, including backups. PNG, JPEG and WebP are supported.|Bilder werden optimiert und im Buch gespeichert, auch in Sicherungskopien. PNG, JPEG und WebP werden unterstützt.|Le immagini vengono ottimizzate e salvate nel libro, anche nei backup. Sono supportati PNG, JPEG e WebP.|Les images sont optimisées et conservées dans le livre, y compris les sauvegardes. PNG, JPEG et WebP sont acceptés.|Las imágenes se optimizan y se guardan en el libro, también en las copias de seguridad. Se admiten PNG, JPEG y WebP.
+designText|Text|Text|Testo|Texte|Texto
+designImage|Picture|Bild|Immagine|Image|Imagen
+designShape|Shape|Form|Forma|Forme|Forma
+designNoElements|Add a picture, text or a shape to get started.|Füge ein Bild, einen Text oder eine Form hinzu.|Aggiungi un’immagine, un testo o una forma per iniziare.|Ajoutez une image, du texte ou une forme pour commencer.|Añade una imagen, texto o una forma para empezar.
+designBackground|Page background|Seitenhintergrund|Sfondo della pagina|Fond de la page|Fondo de la página
+designPosition|Position & size (%)|Position und Größe (%)|Posizione e dimensioni (%)|Position et taille (%)|Posición y tamaño (%)
+designX|Left (%)|Links (%)|Sinistra (%)|Gauche (%)|Izquierda (%)
+designY|Top (%)|Oben (%)|Alto (%)|Haut (%)|Arriba (%)
+designWidth|Width (%)|Breite (%)|Larghezza (%)|Largeur (%)|Ancho (%)
+designHeight|Height (%)|Höhe (%)|Altezza (%)|Hauteur (%)|Alto (%)
+designRotation|Rotation (°)|Drehung (°)|Rotazione (°)|Rotation (°)|Rotación (°)
+designOpacity|Opacity (%)|Deckkraft (%)|Opacità (%)|Opacité (%)|Opacidad (%)
+designColor|Color|Farbe|Colore|Couleur|Color
+designFont|Typeface|Schriftart|Carattere|Police|Tipo de letra
+designFontSize|Text size|Textgröße|Dimensione del testo|Taille du texte|Tamaño del texto
+designFontrounded|Rounded|Rund|Arrotondato|Arrondie|Redondeada
+designFontserif|Book serif|Buchschrift|Con grazie|Avec empattements|Con serifas
+designFonthandwritten|Handwritten|Handschrift|Corsivo a mano|Manuscrite|Manuscrita
+designFontplain|Simple|Schlicht|Semplice|Simple|Sencilla
+designBold|Bold|Fett|Grassetto|Gras|Negrita
+designItalic|Italic|Kursiv|Corsivo|Italique|Cursiva
+designAlign|Text alignment|Textausrichtung|Allineamento del testo|Alignement du texte|Alineación del texto
+designAlignleft|Left|Links|A sinistra|À gauche|Izquierda
+designAligncenter|Center|Zentriert|Al centro|Centré|Centro
+designAlignright|Right|Rechts|A destra|À droite|Derecha
+designFit|Picture framing|Bildanpassung|Inquadratura|Cadrage|Encuadre
+designFitcontain|Show the whole picture|Ganzes Bild anzeigen|Mostra l’immagine intera|Afficher l’image entière|Mostrar toda la imagen
+designFitcover|Fill the frame · crop edges|Rahmen füllen · Ränder zuschneiden|Riempi il riquadro · ritaglia i bordi|Remplir le cadre · rogner les bords|Llenar el marco · recortar bordes
+designAlt|Picture description|Bildbeschreibung|Descrizione dell’immagine|Description de l’image|Descripción de la imagen
+designRadius|Round corners (%)|Runde Ecken (%)|Angoli arrotondati (%)|Coins arrondis (%)|Esquinas redondeadas (%)
+designLayer|Layers · front to back|Ebenen · vorne nach hinten|Livelli · dal primo all’ultimo|Calques · de l’avant vers l’arrière|Capas · de delante hacia atrás
+designForward|Bring forward|Eine Ebene vor|Porta avanti|Avancer|Adelantar
+designBackward|Send backward|Eine Ebene zurück|Porta indietro|Reculer|Retroceder
+designFront|Bring to front|Ganz nach vorne|Porta in primo piano|Mettre au premier plan|Traer al frente
+designBack|Send to back|Ganz nach hinten|Porta in fondo|Mettre à l’arrière-plan|Enviar al fondo
+designFillPage|Use as page background|Als Seitenhintergrund verwenden|Usa come sfondo della pagina|Utiliser comme fond de page|Usar como fondo de página
+designResize|Resize this element|Größe dieses Elements ändern|Ridimensiona questo elemento|Redimensionner cet élément|Cambiar el tamaño de este elemento
+designLimit|This page has 40 elements. Remove one before adding another.|Diese Seite hat 40 Elemente. Entferne eines, bevor du ein weiteres hinzufügst.|Questa pagina ha 40 elementi. Rimuovine uno prima di aggiungerne un altro.|Cette page contient 40 éléments. Retirez-en un avant d’en ajouter un autre.|Esta página tiene 40 elementos. Elimina uno antes de añadir otro.
 bookTemplates|Book templates|Buchvorlagen|Modelli di libro|Modèles de livre|Plantillas de libro
 bookTemplate|Template|Vorlage|Modello|Modèle|Plantilla
 readyMadeTemplate|Ready to make your own|Bereit für eure Ideen|Pronto da personalizzare|Prêt à personnaliser|Listo para personalizar
@@ -1477,11 +1548,94 @@ function comparisonNumbers(number,limit=10){return [number,number>=limit?Math.ma
 
 return {NUMBER_MODES,numberModeKey,numberIds,randomSeed,hashSeed,shuffledCells,countingCells,numberChoices,numberSequence,comparisonNumbers};
 })();
+__modules["custom-pages.js"]=(()=>{
+// Portable, book-owned graphics. No external URLs or active image formats.
+const MAX_GRAPHIC_CHARS=300000;
+const MAX_GRAPHICS_CHARS=2000000;
+const DESIGN_FONTS={rounded:'Nunito, sans-serif',serif:'Georgia, serif',handwritten:'cursive',plain:'Arial, sans-serif'};
+const designId=()=>globalThis.crypto?.randomUUID?.()||`design-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const color=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+const text=(value,max)=>typeof value==='string'&&value.length<=max;
+const number=(value,min,max)=>Number.isFinite(value)&&value>=min&&value<=max;
+const requireDesign=condition=>{if(!condition)throw new Error('invalidFile');};
+function designHeight(paper='a4'){return paper==='letter'?640*11/8.5:640*297/210;}
+function graphicDataValid(data){
+  if(typeof data!=='string'||data.length>MAX_GRAPHIC_CHARS)return false;
+  const match=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);
+  if(!match||match[2].length%4)return false;
+  let bytes;try{bytes=atob(match[2].slice(0,32));}catch{return false;}
+  return match[1]==='png'?bytes.startsWith('\x89PNG\r\n\x1a\n'):match[1]==='jpeg'?bytes.startsWith('\xff\xd8\xff'):bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP';
+}
+function validateGraphics(book,unique){
+  requireDesign(book.graphics===undefined||Array.isArray(book.graphics)&&book.graphics.length<=30);
+  let size=0;
+  for(const graphic of book.graphics||[]){unique(graphic.id);requireDesign(text(graphic.name,120)&&graphicDataValid(graphic.data)&&number(graphic.width,1,2400)&&number(graphic.height,1,2400));size+=graphic.data.length;}
+  return size;
+}
+function validateDesign(page,book,unique){
+  requireDesign(color(page.background)&&['blank','cover'].includes(page.designTemplate)&&page.blocks.length===0&&Array.isArray(page.elements)&&page.elements.length<=40);
+  for(const e of page.elements){
+    unique(e.id);requireDesign(['text','image','shape'].includes(e.type)&&number(e.x,0,100)&&number(e.y,0,100)&&number(e.width,1,100)&&number(e.height,1,100)&&e.x+e.width<=100.001&&e.y+e.height<=100.001&&number(e.rotation,-180,180)&&number(e.opacity,0,1));
+    if(e.type==='image')requireDesign((book.graphics||[]).some(g=>g.id===e.graphicId)&&text(e.alt,200)&&['contain','cover'].includes(e.fit));
+    if(e.type==='shape')requireDesign(['rectangle','ellipse'].includes(e.shape)&&color(e.fill)&&number(e.radius,0,50));
+    if(e.type==='text')requireDesign(text(e.text,2000)&&color(e.fill)&&Object.hasOwn(DESIGN_FONTS,e.font)&&number(e.fontSize,6,160)&&typeof e.bold==='boolean'&&typeof e.italic==='boolean'&&['left','center','right'].includes(e.align));
+  }
+}
+function makeDesignElement(type,options={}){
+  const e={id:designId(),type,x:15,y:18,width:70,height:24,rotation:0,opacity:1};
+  if(type==='text')Object.assign(e,{text:options.text||'',font:'rounded',fontSize:36,bold:true,italic:false,align:'center',fill:'#655084'});
+  else if(type==='shape')Object.assign(e,{shape:options.shape||'rectangle',fill:'#e6eee4',radius:8});
+  else if(type==='image')Object.assign(e,{graphicId:options.graphicId,alt:options.alt||'',fit:'contain',height:45});
+  else throw new Error('invalidFile');
+  return e;
+}
+function designGeometry(element,values){
+  const next={...element,...values},clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  next.width=clamp(next.width,1,100);next.height=clamp(next.height,1,100);
+  next.x=clamp(next.x,0,100-next.width);next.y=clamp(next.y,0,100-next.height);
+  return next;
+}
+function remapBookGraphics(book,newId=designId){
+  const ids=new Map((book.graphics||[]).map(g=>[g.id,newId()]));
+  for(const g of book.graphics||[])g.id=ids.get(g.id);
+  for(const p of book.pages)for(const e of p.elements||[])if(e.type==='image')e.graphicId=ids.get(e.graphicId);
+}
+function copyDesignGraphics(page,source,destination,newId=designId){
+  const ids=new Map();
+  for(const e of page.elements||[]){if(e.type!=='image')continue;
+    if(!ids.has(e.graphicId)){const g=(source.graphics||[]).find(g=>g.id===e.graphicId);requireDesign(g);destination.graphics??=[];
+      let copy=destination.graphics.find(item=>item.data===g.data);
+      if(!copy){copy={...g,id:newId()};destination.graphics.push(copy);}ids.set(g.id,copy.id);
+    }e.graphicId=ids.get(e.graphicId);
+  }
+}
+async function prepareGraphic(file){
+  if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>20*1024*1024)throw new Error('graphicInvalid');
+  let image;try{image=await createImageBitmap(file);}catch{throw new Error('graphicInvalid');}
+  try{
+    if(!image.width||!image.height||image.width*image.height>40000000)throw new Error('graphicInvalid');
+    let scale=Math.min(1,2400/Math.max(image.width,image.height));
+    for(let attempt=0;attempt<10;attempt++){
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+      const context=canvas.getContext('2d');if(!context)throw new Error('graphicInvalid');context.drawImage(image,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',attempt<2?.88:.76));
+      if(blob&&blob.size<=180*1024){
+        const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('graphicInvalid'));reader.readAsDataURL(blob);});
+        if(!graphicDataValid(data))throw new Error('graphicInvalid');
+        return {id:designId(),name:file.name.slice(0,120),data,width:canvas.width,height:canvas.height};
+      }scale*=.78;
+    }throw new Error('graphicInvalid');
+  }finally{image.close?.();}
+}
+
+return {MAX_GRAPHIC_CHARS,MAX_GRAPHICS_CHARS,DESIGN_FONTS,designHeight,graphicDataValid,validateGraphics,validateDesign,makeDesignElement,designGeometry,remapBookGraphics,copyDesignGraphics,prepareGraphic};
+})();
 __modules["model.js"]=(()=>{
 const {LANGUAGES, PARTS, getWord, searchWords, legacyConcept, alphabet, initialLetter}=__modules["vocabulary.js"];
 const {conjugations, sentences}=__modules["grammar.js"];
 const {t}=__modules["i18n.js"];
 const {NUMBER_MODES, randomSeed}=__modules["numeracy.js"];
+const {MAX_GRAPHICS_CHARS, validateGraphics, validateDesign, makeDesignElement, remapBookGraphics, copyDesignGraphics}=__modules["custom-pages.js"];
 const STORAGE_KEY='little-pages-studio-v1';
 const BLOCK_TYPES=['hero','words','trace','find','draw','text','translate','match','sentence','conjugate','sort','count','numbers'];
 const themes={
@@ -1515,8 +1669,13 @@ function makeBlock(type,p={letter:'A',language:'en',kind:'letter'}){
   return b;
 }
 function makePage(letter='A',options={}){
-  const {language='en',languages=Object.keys(LANGUAGES),blank=false,kind='letter',template=''}=options;
+  const {language='en',languages=Object.keys(LANGUAGES),blank=false,kind='letter',template='',designTemplate='blank'}=options;
   const p={id:uid(),letter,kind:template==='numbers'?'activity':kind,title:'',language,languages:[...new Set([language,...languages])],theme:'lavender',imageStyle:'color',template,blocks:[]};
+  if(kind==='custom'){
+    Object.assign(p,{background:designTemplate==='cover'?'#eee8fa':'#ffffff',designTemplate,elements:[]});
+    if(designTemplate==='cover')p.elements=[{...makeDesignElement('shape',{shape:'ellipse'}),x:12,y:12,width:76,height:52,fill:'#f9e6dc'}, {...makeDesignElement('text',{text:t(language,'coverTitle')}),x:10,y:24,width:80,height:22,fontSize:54}, {...makeDesignElement('text',{text:t(language,'coverSubtitle')}),x:16,y:65,width:68,height:12,fontSize:24,bold:false}];
+    return p;
+  }
   p.blocks=blank?[]:(template==='numbers'?['numbers']:kind==='letter'?['hero','words','trace']:['translate','sentence']).map(type=>makeBlock(type,p));
   return p;
 }
@@ -1527,10 +1686,10 @@ function makeBook(title,language='en',languages=Object.keys(LANGUAGES)){
 function makeState(){const b=makeBook('My first ABC');return {schemaVersion:2,uiLocale:'en',books:[b],activeBookId:b.id,activePageId:b.pages[0].id};}
 function activeBook(state){return state.books.find(b=>b.id===state.activeBookId)||state.books[0];}
 function activePage(state){const b=activeBook(state);return b.pages.find(p=>p.id===state.activePageId)||b.pages[0];}
-function pageTitle(p){return p.title||t(p.language,p.template==='numbers'?'numberPage':p.kind==='letter'?'letterPage':'activityPage',{letter:p.letter});}
+function pageTitle(p){return p.title||t(p.language,p.kind==='custom'?(p.designTemplate==='cover'?'coverPage':'customPage'):p.template==='numbers'?'numberPage':p.kind==='letter'?'letterPage':'activityPage',{letter:p.letter});}
 function sectionTitle(b,p){const key={hero:'heroHeading',words:'wordsHeading',trace:'traceHeading',find:'findHeading',draw:'drawHeading',text:'noteHeading',translate:'translateHeading',match:'matchHeading',sentence:'sentenceHeading',conjugate:'conjugateHeading',sort:'sortHeading',count:'countHeading',numbers:'numberPlay'}[b.type];return b.title||t(p.language,key,{letter:p.letter});}
-function clonePage(p){const copy=structuredClone(p);copy.id=uid();copy.blocks.forEach(b=>b.id=uid());return copy;}
-function cloneBook(b,locale='en'){const copy=structuredClone(b);copy.id=uid();copy.title=`${b.title.slice(0,105)} (${t(locale,'copy')})`;copy.pages=b.pages.map(clonePage);return copy;}
+function clonePage(p){const copy=structuredClone(p);copy.id=uid();copy.blocks.forEach(b=>b.id=uid());copy.elements?.forEach(e=>e.id=uid());return copy;}
+function cloneBook(b,locale='en'){const copy=structuredClone(b);copy.id=uid();copy.title=`${b.title.slice(0,105)} (${t(locale,'copy')})`;copy.pages=b.pages.map(clonePage);remapBookGraphics(copy,uid);return copy;}
 
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9._-]{0,99}$/i.test(id);
 function requireValue(condition){if(!condition)throw new Error('invalidFile');}
@@ -1539,9 +1698,11 @@ function validateLanguages(languages,primary){requireValue(Array.isArray(languag
 function validateBooks(books,{catalogIds=null}={}){
   requireValue(Array.isArray(books)&&books.length>=1&&books.length<=100);
   const ids=new Set();const unique=id=>{requireValue(validId(id)&&!ids.has(id));ids.add(id);};
+  let graphicChars=0;
   for(const b of books){
     unique(b.id);requireValue(validText(b.title,120)&&b.title.trim()&&validText(b.childName,60)&&['a4','letter'].includes(b.paper));validateLanguages(b.languages,b.language);
     requireValue(b.isTemplate===undefined||typeof b.isTemplate==='boolean');
+    graphicChars+=validateGraphics(b,unique);requireValue(graphicChars<=MAX_GRAPHICS_CHARS);
     requireValue(Array.isArray(b.customWords)&&b.customWords.length<=1000);
     const customIds=new Set();
     for(const w of b.customWords){
@@ -1550,9 +1711,11 @@ function validateBooks(books,{catalogIds=null}={}){
     }
     requireValue(Array.isArray(b.pages)&&b.pages.length>=1&&b.pages.length<=100);
     for(const p of b.pages){
-      unique(p.id);requireValue(['letter','activity'].includes(p.kind)&&validText(p.title,120)&&Object.hasOwn(themes,p.theme)&&alphabet(p.language).includes(p.letter));validateLanguages(p.languages,p.language);
+      unique(p.id);requireValue(['letter','activity','custom'].includes(p.kind)&&validText(p.title,120)&&Object.hasOwn(themes,p.theme)&&alphabet(p.language).includes(p.letter));validateLanguages(p.languages,p.language);
       requireValue((p.imageStyle===undefined||['color','outline'].includes(p.imageStyle))&&(p.template===undefined||['','numbers'].includes(p.template)));
       requireValue(Array.isArray(p.blocks)&&p.blocks.length<=30);
+      if(p.kind==='custom'){validateDesign(p,b,unique);continue;}
+      requireValue(p.elements===undefined&&p.background===undefined&&p.designTemplate===undefined);
       for(const s of p.blocks){
         unique(s.id);requireValue(BLOCK_TYPES.includes(s.type)&&validText(s.title,200));
         if(['words','translate','match','sort','count','numbers'].includes(s.type)){
@@ -1613,6 +1776,7 @@ function exportBackup(book){return {format:'little-pages',version:2,exportedAt:n
 function copyPageToBook(sourcePage,sourceBook,destination){
   requireValue(destination.pages.length<100);
   const p=clonePage(sourcePage),map=new Map();
+  copyDesignGraphics(p,sourceBook,destination,uid);
   for(const s of p.blocks)for(const id of s.wordIds||[]){
     if(!id.startsWith('custom.')||map.has(id))continue;
     const original=sourceBook.customWords.find(w=>w.id===id);if(!original)throw new Error('invalidFile');
@@ -1690,6 +1854,43 @@ function themeStyle(page){const theme=themes[page.theme]||themes.lavender;return
 
 return {esc,icon,iconButton,themeStyle};
 })();
+__modules["custom-design.js"]=(()=>{
+const {DESIGN_FONTS, designHeight, graphicDataValid}=__modules["custom-pages.js"];
+const {esc, icon}=__modules["ui-utils.js"];
+const {t}=__modules["i18n.js"];
+const safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#655084';
+function designElementLabel(e,book,locale){return e.type==='text'?(e.text.trim().slice(0,40)||t(locale,'designText')):e.type==='image'?((book.graphics||[]).find(g=>g.id===e.graphicId)?.name||t(locale,'designImage')):t(locale,'designShape');}
+function designPageMarkup(page,book,{interactive=false,selectedDesign=null,locale=page.language}={}){
+  const tr=key=>t(locale,key);
+  return `<article class="learning-page custom-page" lang="${page.language}" style="background:${safeColor(page.background)};--design-height:${designHeight(book.paper)}px;--design-ratio:${640/designHeight(book.paper)}" ${interactive?'data-page-canvas="true" data-design-canvas="true"':''}>${page.elements.map(e=>{
+    let body='';
+    if(e.type==='image'){const g=(book.graphics||[]).find(g=>g.id===e.graphicId);if(g&&graphicDataValid(g.data))body=`<img draggable="false" src="${g.data}" alt="${esc(e.alt)}" style="object-fit:${e.fit==='cover'?'cover':'contain'};opacity:${e.opacity}">`;}
+    if(e.type==='text')body=`<div class="design-text" style="font-family:${DESIGN_FONTS[e.font]||DESIGN_FONTS.rounded};font-size:${e.fontSize/6.4}cqw;font-weight:${e.bold?800:400};font-style:${e.italic?'italic':'normal'};color:${safeColor(e.fill)};text-align:${['left','right'].includes(e.align)?e.align:'center'};opacity:${e.opacity}">${esc(e.text)}</div>`;
+    if(e.type==='shape')body=`<div class="design-shape" style="background:${safeColor(e.fill)};border-radius:${e.shape==='ellipse'?50:e.radius}%;opacity:${e.opacity}"></div>`;
+    return `<div class="design-item ${interactive&&selectedDesign===e.id?'design-selected':''}" style="left:${e.x}%;top:${e.y}%;width:${e.width}%;height:${e.height}%;transform:rotate(${e.rotation}deg)" ${interactive?`data-design-element="${esc(e.id)}" tabindex="0" role="group" aria-label="${esc(designElementLabel(e,book,locale))}"`:''}>${body}${interactive&&selectedDesign===e.id?`<button class="design-resize" type="button" data-design-resize="true" aria-label="${tr('designResize')}">↘</button>`:''}</div>`;
+  }).join('')}${interactive&&!page.elements.length?`<div class="design-empty"><b>${tr('customPage')}</b><p>${tr('designNoElements')}</p></div>`:''}</article>`;
+}
+function designSidebar(store,ui){
+  const tr=key=>t(store.state.uiLocale,key),p=store.page;
+  return `<aside class="sidebar design-sidebar"><div class="sidebar-content"><div class="panel-heading"><h2>${tr('designTools')}</h2><p>${tr('designHint')}</p></div><div class="design-add-tools"><label class="button button-primary full design-upload">${icon('upload')}${tr('uploadGraphic')}<input type="file" accept="image/png,image/jpeg,image/webp" data-design-upload="true"></label><button class="button button-quiet full" data-action="add-design" data-type="text">${icon('type')}${tr('addDesignText')}</button><div class="design-shape-tools"><button class="button button-quiet" data-action="add-design" data-type="shape" data-shape="rectangle">▭ ${tr('addDesignRectangle')}</button><button class="button button-quiet" data-action="add-design" data-type="shape" data-shape="ellipse">◯ ${tr('addDesignEllipse')}</button></div></div><p class="property-hint">${tr('designUploadHint')}</p>${store.book.graphics?.length?`<h3 class="small-label">${tr('graphicLibrary')}</h3><div class="design-graphics">${store.book.graphics.map(g=>`<div><button data-action="reuse-graphic" data-id="${g.id}" aria-label="${esc(g.name)}"><img src="${g.data}" alt=""><span>${esc(g.name)}</span></button>${!store.book.pages.some(p=>p.elements?.some(e=>e.graphicId===g.id))?`<button class="design-remove-graphic" data-action="delete-graphic" data-id="${g.id}" aria-label="${tr('remove')}: ${esc(g.name)}">×</button>`:''}</div>`).join('')}</div>`:''}<h3 class="small-label">${tr('designLayer')}</h3><div class="design-layers">${[...p.elements].reverse().map(e=>`<button data-action="select-design" data-id="${e.id}" aria-pressed="${ui.selectedDesign===e.id}">${icon(e.type==='text'?'type':e.type==='image'?'image':'grid')}<span>${esc(designElementLabel(e,store.book,store.state.uiLocale))}</span></button>`).join('')}</div><button class="button button-quiet full" data-action="page-settings">${icon('settings')}${tr('pageSettings')}</button></div><button class="storage-note" data-action="backup">${icon('download')}${tr('backup')}</button></aside>`;
+}
+function designInspector(store,ui){
+  const tr=key=>t(store.state.uiLocale,key),p=store.page,e=p.elements.find(e=>e.id===ui.selectedDesign);
+  const input=(key,field,value,{type='number',min=0,max=100,step=.1}={})=>`<label class="design-field"><span>${tr(key)}</span><input class="text-input" type="${type}" ${type==='number'?`min="${min}" max="${max}" step="${step}"`:''} data-design-property="${field}" value="${esc(type==='number'?Math.round(value*100)/100:value)}"></label>`;
+  let content=`<div class="inspector-group"><label class="field-label" for="design-page-title">${tr('pageName')}</label><input id="design-page-title" class="text-input" data-page-property="title" maxlength="120" value="${esc(p.title)}" placeholder="${esc(t(p.language,p.designTemplate==='cover'?'coverPage':'customPage'))}"><label class="design-field"><span>${tr('designBackground')}</span><input type="color" value="${p.background}" data-design-background="true"></label><button class="button button-quiet full" data-action="page-languages">${tr('learningLanguage')}</button></div>`;
+  if(e){
+    content+=`<div class="inspector-group"><div class="group-label"><h3>${tr(e.type==='text'?'designText':e.type==='image'?'designImage':'designShape')}</h3><button data-action="deselect-design">${tr('close')}</button></div>`;
+    if(e.type==='text')content+=`<label class="field-label" for="design-text">${tr('designText')}</label><textarea id="design-text" class="text-input" rows="5" maxlength="2000" data-design-property="text">${esc(e.text)}</textarea><label class="design-field"><span>${tr('designFont')}</span><select class="text-input" data-design-property="font">${Object.keys(DESIGN_FONTS).map(font=>`<option value="${font}" ${e.font===font?'selected':''}>${tr('designFont'+font)}</option>`).join('')}</select></label>${input('designFontSize','fontSize',e.fontSize,{min:6,max:160,step:1})}<div class="design-shape-tools"><label><input type="checkbox" data-design-property="bold" ${e.bold?'checked':''}>${tr('designBold')}</label><label><input type="checkbox" data-design-property="italic" ${e.italic?'checked':''}>${tr('designItalic')}</label></div><label class="design-field"><span>${tr('designAlign')}</span><select class="text-input" data-design-property="align">${['left','center','right'].map(align=>`<option value="${align}" ${e.align===align?'selected':''}>${tr('designAlign'+align)}</option>`).join('')}</select></label>`;
+    if(e.type!=='image')content+=input('designColor','fill',e.fill,{type:'color'});
+    if(e.type==='image')content+=`<label class="field-label" for="design-alt">${tr('designAlt')}</label><input class="text-input" id="design-alt" data-design-property="alt" maxlength="200" value="${esc(e.alt)}"><label class="design-field"><span>${tr('designFit')}</span><select class="text-input" data-design-property="fit">${['contain','cover'].map(fit=>`<option value="${fit}" ${e.fit===fit?'selected':''}>${tr('designFit'+fit)}</option>`).join('')}</select></label><button class="button button-quiet full" data-action="design-fill-page">${tr('designFillPage')}</button>`;
+    if(e.type==='shape'&&e.shape==='rectangle')content+=input('designRadius','radius',e.radius,{max:50,step:1});
+    content+=`</div><div class="inspector-group"><h3>${tr('designPosition')}</h3><div class="design-dimensions">${[['designX','x'],['designY','y'],['designWidth','width'],['designHeight','height']].map(([key,field])=>input(key,field,e[field],{min:['width','height'].includes(field)?1:0})).join('')}</div>${input('designRotation','rotation',e.rotation,{min:-180,max:180,step:1})}${input('designOpacity','opacity',e.opacity*100,{step:1})}</div><div class="inspector-group design-arrange"><button class="button button-quiet" data-action="design-layer" data-direction="forward">${tr('designForward')}</button><button class="button button-quiet" data-action="design-layer" data-direction="backward">${tr('designBackward')}</button><button class="button button-quiet" data-action="design-layer" data-direction="front">${tr('designFront')}</button><button class="button button-quiet" data-action="design-layer" data-direction="back">${tr('designBack')}</button><button class="button button-quiet" data-action="duplicate-design">${tr('duplicate')}</button><button class="button button-quiet danger-text" data-action="delete-design">${tr('remove')}</button></div>`;
+  }else content+=`<div class="inspector-group"><p class="property-hint">${tr('designHint')}</p><button class="button button-quiet full" data-action="duplicate-page" data-id="${p.id}">${tr('duplicate')}</button><button class="button button-quiet full" data-action="copy-page">${tr('transferPage')}</button><button class="button button-quiet full danger-text" data-action="delete-page" data-id="${p.id}" ${store.book.pages.length===1?'disabled':''}>${tr('delete')}</button></div>`;
+  return `<aside class="inspector design-inspector"><div class="inspector-title"><b>${tr('customPage')}</b></div><div class="inspector-content">${content}</div></aside>`;
+}
+
+return {designElementLabel,designPageMarkup,designSidebar,designInspector};
+})();
 __modules["page-renderer.js"]=(()=>{
 const {getWord, label, wordArt, initialLetter, LANGUAGES}=__modules["vocabulary.js"];
 const {conjugate, getSentence, sentenceTokens, shuffled}=__modules["grammar.js"];
@@ -1755,11 +1956,12 @@ function blockBody(b,p,book,{answers=false}={}){
     }
   }
 }
-function pageMarkup(p,book,{interactive=false,index=0,selected=null,locale='en',answers=false}={}){
+function pageMarkup(p,book,{interactive=false,index=0,selected=null,selectedDesign=null,locale='en',answers=false}={}){
+  if(p.kind==='custom')return designPageMarkup(p,book,{interactive,selectedDesign,locale});
   const tr=(key,params)=>t(locale,key,params);
   return `<article class="learning-page${p.imageStyle==='outline'?' outline-mode':''}" lang="${p.language}" style="${themeStyle(p)}" ${interactive?'data-page-canvas="true"':''}><div class="paper-inner">${p.blocks.length?p.blocks.map((b,i)=>`<section class="learning-block block-${b.type} ${interactive&&selected===b.id?'selected':''}" ${interactive?`data-block-id="${b.id}" data-block-drop="${b.id}" tabindex="0" role="group" aria-label="${esc(tr(blockKey(b.type)))}"`:''}>${interactive?`<div class="block-label">${icon('drag')}${tr(blockKey(b.type))}</div><div class="block-tools"><button draggable="true" data-drag-type="block" data-id="${b.id}" title="${tr('dragSection')}" aria-label="${tr('dragSection')}">${icon('drag')}</button>${iconButton('move-block-up','arrowup',tr('moveUp'),`data-id="${b.id}" ${i===0?'disabled':''}`)}${iconButton('move-block-down','arrowdown',tr('moveDown'),`data-id="${b.id}" ${i===p.blocks.length-1?'disabled':''}`)}${iconButton('duplicate-block','duplicate',tr('duplicate'),`data-id="${b.id}"`)}${iconButton('delete-block','trash',tr('remove'),`data-id="${b.id}"`)}</div>`:''}${blockBody(b,p,book,{answers})}</section>`).join(''):`<div class="empty-page">${icon('sparkle')}<h2>${tr('emptyPage')}</h2><p>${tr('emptyPageHint')}</p>${interactive?`<button class="button button-primary" data-action="add-block" data-type="words">${tr('wordCards')}</button>`:''}</div>`}${interactive?`<div class="canvas-drop-end" data-block-drop="end">${icon('plus')}<span>${tr('dropHere')}</span></div>`:''}</div><footer class="paper-footer"><span>${t(p.language,'footer')}</span><span>✳</span><span>${String(index+1).padStart(2,'0')}</span></footer></article>`;
 }
-
+const {designPageMarkup}=__modules["custom-design.js"];
 return {translatedWord,wordCard,countingGridMarkup,blockBody,pageMarkup};
 })();
 __modules["nature.js"]=(()=>{
@@ -2094,6 +2296,51 @@ class ActivityStore {
 }
 
 return {ACTIVITY_STORAGE_KEY,DAILY_TRIES,dailyConcepts,localDay,dailyText,displayDailyLetter,dailyPuzzle,scoreGuess,dailyStatus,dailyKeyStates,dailyKeys,validateActivityProgress,ActivityStore};
+})();
+__modules["design-editor.js"]=(()=>{
+const {designGeometry, designHeight}=__modules["custom-pages.js"];
+function attachDesignPointers({document,store,ui,commit,render}){
+  let gesture=null;
+  const finish=(event,cancel=false)=>{
+    if(!gesture||event.pointerId!==gesture.pointerId)return;
+    const g=gesture;gesture=null;
+    if(!cancel&&store.page.id===g.pageId&&JSON.stringify(g.original)!==JSON.stringify(g.draft))commit(()=>Object.assign(store.page.elements.find(e=>e.id===g.id),g.draft));
+    else render();
+    document.querySelector(`[data-design-element="${g.id}"]`)?.focus({preventScroll:true});
+  };
+  document.addEventListener('pointerdown',event=>{
+    if(store.page.kind!=='custom'||event.button!==undefined&&event.button!==0)return;
+    const item=event.target.closest('[data-design-element]');if(!item)return;
+    const element=store.page.elements.find(e=>e.id===item.dataset.designElement);if(!element)return;
+    event.preventDefault();const resize=!!event.target.closest('[data-design-resize]');
+    if(ui.selectedDesign!==element.id){ui.selectedDesign=element.id;render();}
+    const canvas=document.querySelector('[data-design-canvas]'),node=document.querySelector(`[data-design-element="${element.id}"]`);if(!canvas||!node)return;
+    node.focus({preventScroll:true});canvas.setPointerCapture?.(event.pointerId);
+    gesture={id:element.id,pageId:store.page.id,pointerId:event.pointerId,x:event.clientX,y:event.clientY,rect:canvas.getBoundingClientRect(),resize,original:structuredClone(element),draft:structuredClone(element)};
+  });
+  document.addEventListener('pointermove',event=>{
+    const g=gesture;if(!g||event.pointerId!==g.pointerId)return;
+    if(store.page.id!==g.pageId){gesture=null;render();return;}
+    const dx=event.clientX-g.x,dy=event.clientY-g.y,e=g.original;
+    if(g.resize){const a=e.rotation*Math.PI/180;g.draft=designGeometry(e,{width:e.width+(dx*Math.cos(a)+dy*Math.sin(a))/g.rect.width*100,height:e.height+(-dx*Math.sin(a)+dy*Math.cos(a))/g.rect.height*100});}
+    else g.draft=designGeometry(e,{x:e.x+dx/g.rect.width*100,y:e.y+dy/g.rect.height*100});
+    const node=document.querySelector(`[data-design-element="${g.id}"]`);if(node)Object.assign(node.style,{left:g.draft.x+'%',top:g.draft.y+'%',width:g.draft.width+'%',height:g.draft.height+'%'});
+  });
+  document.addEventListener('pointerup',event=>finish(event));
+  document.addEventListener('pointercancel',event=>finish(event,true));
+}
+function designKeyboard(event,{store,ui,commit}){
+  if(store.page.kind!=='custom'||!event.target.closest?.('[data-design-element]')||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)||event.ctrlKey||event.metaKey||event.altKey)return false;
+  const focused=event.target.closest('[data-design-element]');
+  const e=store.page.elements.find(e=>e.id===focused.dataset.designElement);if(!e)return false;
+  ui.selectedDesign=e.id;
+  event.preventDefault();const step=event.shiftKey?10:1,delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
+  commit(()=>Object.assign(e,designGeometry(e,{x:e.x+delta[0]/640*100,y:e.y+delta[1]/designHeight(store.book.paper)*100})));
+  globalThis.document?.querySelector(`[data-design-element="${e.id}"]`)?.focus({preventScroll:true});
+  return true;
+}
+
+return {attachDesignPointers,designKeyboard};
 })();
 __modules["book-templates.js"]=(()=>{
 const {makeBook, makePage, cloneBook, themes, uid, validateBooks}=__modules["model.js"];
@@ -8152,6 +8399,8 @@ return {naturePhoto,naturePhotoCredits,natureChoicePhotos};
 })();
 __modules["views.js"]=(()=>{
 const {NATURE_GROUPS, NATURE_CLUES}=__modules["nature.js"];
+const {designSidebar, designInspector, designPageMarkup}=__modules["custom-design.js"];
+const {designHeight}=__modules["custom-pages.js"];
 const {GEO_ACTIVITIES, GEO_CONTINENTS, geographyRegions, getRegion, swissMapMarkup, globeMarkup, globeView, normalizeGlobeZoom, GLOBE_ZOOM_MIN, GLOBE_ZOOM_MAX}=__modules["geography.js"];
 const {geoAssets, geoSources}=__modules["data/geography.js"];
 const {LANGUAGES, PARTS, TOPICS, vocabulary, getWord, label, wordArt, searchWords, alphabet}=__modules["vocabulary.js"];
@@ -8210,6 +8459,7 @@ function sectionPreview(type,lang){
 }
 function renderSidebar(store,ui){
   const tr=trFor(store),p=store.page;
+  if(p.kind==='custom')return designSidebar(store,ui);
   return `<aside class="sidebar"><div class="sidebar-tabs" role="tablist" aria-label="${tr('elements')}">${[['elements','grid','elements'],['words','search','words'],['pages','pages','pages']].map(([tab,graphic,key])=>`<button role="tab" aria-selected="${ui.tab===tab}" class="${ui.tab===tab?'active':''}" data-action="tab" data-tab="${tab}">${icon(graphic)}${tr(key)}</button>`).join('')}</div><div class="sidebar-content">${ui.tab==='elements'?`<div class="panel-heading"><h2>${tr('sectionIntro')}</h2><p>${tr('sectionHint')}</p></div><button class="learning-language-button" data-action="page-languages"><span>${tr('learningLanguage')}</span><b>${LANGUAGES[p.language].name}${icon('arrowdown')}</b></button><p class="small-label">${tr('sections').toLocaleUpperCase()}</p><div class="elements-grid">${BLOCK_TYPES.map(type=>`<button class="element-card" draggable="true" data-drag-type="palette" data-type="${type}" data-action="add-block" title="${esc(tr(blockKey(type)))}"><span class="element-preview preview-${type}">${sectionPreview(type,p.language)}</span><span>${tr(blockKey(type))}</span><i class="element-add">+</i></button>`).join('')}</div>`:ui.tab==='words'?`<div class="panel-heading"><h2>${tr('libraryTitle')}</h2><p>${tr('pageWordHint')}</p></div>${filterControls(store,ui.sidebarFilter,'sidebar',true)}<div id="sidebar-results">${sidebarWords(store,ui)}</div><button class="button button-quiet full" data-action="vocabulary">${icon('grid')}${tr('vocabulary')}</button>`:`<div class="panel-heading"><h2>${esc(store.book.title)}</h2><p>${tr('sectionHint')}</p></div><button class="button button-primary full" data-action="add-page">${icon('plus')}${tr('newPage')}</button><div class="page-list">${store.book.pages.map((pg,i)=>`<div class="page-list-item ${pg.id===p.id?'active':''}" draggable="true" data-drag-type="page" data-id="${pg.id}" data-page-drop="${pg.id}"><button data-action="select-page" data-id="${pg.id}" class="page-list-select"><span class="page-list-letter" style="${themeStyle(pg)}">${pg.kind==='letter'?esc(pg.letter):'✧'}</span><span><b>${esc(pageTitle(pg))}</b><small>${i+1} · ${LANGUAGES[pg.language].name}</small></span></button><div class="page-item-tools">${iconButton('duplicate-page','duplicate',tr('duplicate'),`data-id="${pg.id}"`)}${icon('drag')}</div></div>`).join('')}</div><button class="button button-quiet full" data-action="book-settings">${icon('settings')}${tr('bookSettings')}</button>`}</div><button class="storage-note" data-action="backup">${icon(store.error?'download':'cloud')}${tr(store.error?'unsaved':'saved')}</button></aside>`;
 }
 function filterControls(store,filter,scope,compact=false){
@@ -8221,15 +8471,17 @@ function sidebarWords(store,ui){
   return `<p class="results-count">${tr('wordCount',{n:words.length})}</p><div class="illustration-gallery">${words.slice(0,ui.sidebarLimit).map(w=>`<button class="gallery-item" data-action="add-word" data-word-id="${w.id}" aria-label="${esc(tr('addWord'))}: ${esc(label(w,filter.lang))}">${wordArt(w)}<span lang="${filter.lang}">${esc(label(w,filter.lang))}</span><small>${tr(w.pos)}</small></button>`).join('')||`<p class="empty-search">${tr('noResults')}</p>`}</div>${words.length>ui.sidebarLimit?`<button class="text-link full" data-action="more-sidebar">${tr('loadMore')}</button>`:''}`;
 }
 function thumbnail(p,book){
+  if(p.kind==='custom')return `<div class="thumbnail-paper custom-thumbnail" style="--thumbnail-ratio:${640/designHeight(book.paper)}">${designPageMarkup(p,book)}</div>`;
   const ids=p.blocks.find(b=>b.wordIds?.length)?.wordIds||[];
   return `<div class="thumbnail-paper" style="${themeStyle(p)}"><div class="thumbnail-hero">${p.kind==='letter'?esc(p.letter):'✧'}<small>${p.kind==='letter'?esc(p.letter.toLocaleLowerCase(p.language)):''}</small><span>${LANGUAGES[p.language].name}</span></div><div class="thumbnail-words">${ids.slice(0,4).map(id=>`<span>${wordArt(getWord(id,book.customWords))}</span>`).join('')}</div><div class="thumbnail-lines">${p.languages.map(l=>l.toUpperCase()).join(' ')}</div></div>`;
 }
 function renderWorkspace(store,ui){
   const tr=trFor(store),p=store.page,i=store.book.pages.findIndex(pg=>pg.id===p.id);
-  return `<main class="workspace">${store.book.isTemplate?`<div class="editing-template-note"><span>${tr('editingBookTemplate')}</span><button data-action="use-book-template" data-id="${store.book.id}">${tr('createFromTemplate')}</button></div>`:''}<div class="workspace-toolbar"><div class="page-title"><button class="editor-books-back" data-action="library" aria-label="${tr('backToBooks')}">${icon('back')}${tr('books')}</button><span class="control-divider"></span><button class="book-title-small" data-action="book-settings">${esc(store.book.title)}</button>${icon('chevron')}<button data-action="page-settings">${esc(pageTitle(p))}${icon('pencil')}</button></div><div class="canvas-controls">${iconButton('undo','undo',tr('undo'),store.undoStack.length?'':'disabled')}${iconButton('redo','redo',tr('redo'),store.redoStack.length?'':'disabled')}<span class="control-divider"></span>${iconButton('zoom-out','minus',tr('zoomOut'))}<button class="zoom-value" data-action="zoom-reset" title="${tr('fit')}">${ui.zoom}%</button>${iconButton('zoom-in','plus',tr('zoomIn'))}</div></div><div class="page-language-bar"><button data-action="page-languages">${icon('book')}<span>${LANGUAGES[p.language].name}</span><span class="language-codes">${p.languages.filter(l=>l!==p.language).map(l=>l.toUpperCase()).join(' · ')}</span>${icon('settings')}</button><button data-action="practice">${icon('sparkle')}${tr('play')}</button></div><div class="canvas-stage"><div class="paper-viewport" style="width:${640*ui.zoom/100}px;min-height:${828*ui.zoom/100}px;--zoom:${ui.zoom/100}">${pageMarkup(p,store.book,{interactive:true,index:i,selected:ui.selected,locale:store.state.uiLocale})}</div></div><div class="page-filmstrip"><div class="filmstrip-pages">${store.book.pages.map((pg,i)=>`<div class="filmstrip-item ${pg.id===p.id?'active':''}" draggable="true" data-drag-type="page" data-id="${pg.id}" data-page-drop="${pg.id}"><button data-action="select-page" data-id="${pg.id}" aria-label="${esc(pageTitle(pg))}" aria-current="${pg.id===p.id?'page':'false'}">${thumbnail(pg,store.book)}<span class="thumbnail-caption">${i+1}<span>${esc(pageTitle(pg))}</span></span></button></div>`).join('')}<button class="add-page-tile" data-action="add-page">${icon('plus')}<span>${tr('newPage')}</span></button></div><span class="filmstrip-info">${tr('pageCount',{n:store.book.pages.length})}</span></div></main>`;
+  return `<main class="workspace">${store.book.isTemplate?`<div class="editing-template-note"><span>${tr('editingBookTemplate')}</span><button data-action="use-book-template" data-id="${store.book.id}">${tr('createFromTemplate')}</button></div>`:''}<div class="workspace-toolbar"><div class="page-title"><button class="editor-books-back" data-action="library" aria-label="${tr('backToBooks')}">${icon('back')}${tr('books')}</button><span class="control-divider"></span><button class="book-title-small" data-action="book-settings">${esc(store.book.title)}</button>${icon('chevron')}<button data-action="page-settings">${esc(pageTitle(p))}${icon('pencil')}</button></div><div class="canvas-controls">${iconButton('undo','undo',tr('undo'),store.undoStack.length?'':'disabled')}${iconButton('redo','redo',tr('redo'),store.redoStack.length?'':'disabled')}<span class="control-divider"></span>${iconButton('zoom-out','minus',tr('zoomOut'))}<button class="zoom-value" data-action="zoom-reset" title="${tr('fit')}">${ui.zoom}%</button>${iconButton('zoom-in','plus',tr('zoomIn'))}</div></div><div class="page-language-bar"><button data-action="page-languages">${icon('book')}<span>${LANGUAGES[p.language].name}</span><span class="language-codes">${p.languages.filter(l=>l!==p.language).map(l=>l.toUpperCase()).join(' · ')}</span>${icon('settings')}</button>${p.kind==='custom'?'':`<button data-action="practice">${icon('sparkle')}${tr('play')}</button>`}</div><div class="canvas-stage"><div class="paper-viewport" style="width:${640*ui.zoom/100}px;min-height:${(p.kind==='custom'?designHeight(store.book.paper):828)*ui.zoom/100}px;--zoom:${ui.zoom/100}">${pageMarkup(p,store.book,{interactive:true,index:i,selected:ui.selected,selectedDesign:ui.selectedDesign,locale:store.state.uiLocale})}</div></div><div class="page-filmstrip"><div class="filmstrip-pages">${store.book.pages.map((pg,i)=>`<div class="filmstrip-item ${pg.id===p.id?'active':''}" draggable="true" data-drag-type="page" data-id="${pg.id}" data-page-drop="${pg.id}"><button data-action="select-page" data-id="${pg.id}" aria-label="${esc(pageTitle(pg))}" aria-current="${pg.id===p.id?'page':'false'}">${thumbnail(pg,store.book)}<span class="thumbnail-caption">${i+1}<span>${esc(pageTitle(pg))}</span></span></button></div>`).join('')}<button class="add-page-tile" data-action="add-page">${icon('plus')}<span>${tr('newPage')}</span></button></div><span class="filmstrip-info">${tr('pageCount',{n:store.book.pages.length})}</span></div></main>`;
 }
 function toggle(tr,key,field,checked){return `<label class="switch-row"><span>${tr(key)}</span><span class="switch"><input type="checkbox" data-property="${field}" ${checked?'checked':''}><i></i></span></label>`;}
 function renderInspector(store,ui){
+  if(store.page.kind==='custom')return designInspector(store,ui);
   const tr=trFor(store),b=selectedBlock(store,ui),p=store.page;
   let content='';
   if(!b){
@@ -8249,7 +8501,7 @@ function renderInspector(store,ui){
 }
 function libraryBookCard(book,tr){
   const template=!!book.isTemplate;
-  return `<article class="book-card${template?' saved-template-card':''}"><button class="book-cover" data-action="open-book" data-id="${book.id}" style="${themeStyle(book.pages[0])}" aria-label="${esc(template?tr('editNamedTemplate',{name:book.title}):book.title)}"><span class="book-cover-stars">✧<i>✳</i></span><span class="cover-eyebrow">${template?tr('bookTemplate'):'LITTLE PAGES'}</span><span class="cover-title">${esc(book.title)}</span><span class="cover-letters">${book.pages.slice(0,3).map(page=>page.kind==='letter'?esc(page.letter):'✧').join(' ')}</span><span class="cover-child">${book.languages.map(lang=>LANGUAGES[lang].name).join(' · ')}</span></button><div class="book-card-info"><button data-action="open-book" data-id="${book.id}"><h3>${esc(book.title)}</h3><p>${tr('pageCount',{n:book.pages.length})} · ${esc(book.childName||LANGUAGES[book.language].name)}</p></button>${iconButton('duplicate-book','duplicate',tr('duplicate'),`data-id="${book.id}"`)}${iconButton('delete-book','trash',tr('delete'),`data-id="${book.id}"`)}</div>${template?`<div class="template-card-actions"><button class="button button-primary" data-action="use-book-template" data-id="${book.id}">${icon('plus')}${tr('createFromTemplate')}</button><button class="text-link" data-action="open-book" data-id="${book.id}">${tr('editTemplate')}</button></div>`:''}</article>`;
+  return `<article class="book-card${template?' saved-template-card':''}"><button class="book-cover" data-action="open-book" data-id="${book.id}" style="${themeStyle(book.pages[0])}" aria-label="${esc(template?tr('editNamedTemplate',{name:book.title}):book.title)}">${book.pages[0].kind==='custom'?`<span class="library-design-cover" style="aspect-ratio:${640/designHeight(book.paper)}">${designPageMarkup(book.pages[0],book)}</span>`:`<span class="book-cover-stars">✧<i>✳</i></span><span class="cover-eyebrow">${template?tr('bookTemplate'):'LITTLE PAGES'}</span><span class="cover-title">${esc(book.title)}</span><span class="cover-letters">${book.pages.slice(0,3).map(page=>page.kind==='letter'?esc(page.letter):'✧').join(' ')}</span><span class="cover-child">${book.languages.map(lang=>LANGUAGES[lang].name).join(' · ')}</span>`}</button><div class="book-card-info"><button data-action="open-book" data-id="${book.id}"><h3>${esc(book.title)}</h3><p>${tr('pageCount',{n:book.pages.length})} · ${esc(book.childName||LANGUAGES[book.language].name)}</p></button>${iconButton('duplicate-book','duplicate',tr('duplicate'),`data-id="${book.id}"`)}${iconButton('delete-book','trash',tr('delete'),`data-id="${book.id}"`)}</div>${template?`<div class="template-card-actions"><button class="button button-primary" data-action="use-book-template" data-id="${book.id}">${icon('plus')}${tr('createFromTemplate')}</button><button class="text-link" data-action="open-book" data-id="${book.id}">${tr('editTemplate')}</button></div>`:''}</article>`;
 }
 function renderLibrary(store){
   const tr=trFor(store),books=store.state.books.filter(book=>!book.isTemplate),templates=store.state.books.filter(book=>book.isTemplate);
@@ -8265,8 +8517,9 @@ function renderVocabulary(store,ui){
 }
 function addPageDialog(store,modal){
   const tr=trFor(store),category=modal.category||'language',lang=modal.language||store.book.language;
-  const tabs=`<div class="page-type-tabs" role="tablist" aria-label="${tr('newPage')}">${[['language','languagePages'],['numbers','numberPages']].map(([type,key])=>`<button role="tab" aria-selected="${category===type}" class="${category===type?'active':''}" data-action="page-category" data-category="${type}">${icon(type==='language'?'book':'grid')}${tr(key)}</button>`).join('')}</div>`;
+  const tabs=`<div class="page-type-tabs" role="tablist" aria-label="${tr('newPage')}">${[['language','languagePages'],['numbers','numberPages'],['custom','customPages']].map(([type,key])=>`<button role="tab" aria-selected="${category===type}" class="${category===type?'active':''}" data-action="page-category" data-category="${type}">${icon(type==='language'?'book':'grid')}${tr(key)}</button>`).join('')}</div>`;
   const selector=`<label class="field-label" for="new-page-language">${tr('learningLanguage')}</label><select id="new-page-language" class="text-input" data-modal-property="language">${languageOptions(lang)}</select>`;
+  if(category==='custom')return `${tabs}<h2>${tr('customPages')}</h2><p>${tr('customPagesHint')}</p>${selector}<div class="page-template-grid design-page-choices"><button data-action="create-page" data-letter="A" data-kind="custom" data-design-template="cover"><span class="design-cover-preview">Aa<br>✧</span><b>${tr('coverPage')}</b></button><button data-action="create-page" data-letter="A" data-kind="custom" data-design-template="blank"><span class="design-blank-preview">+</span><b>${tr('customPage')}</b></button></div>`;
   if(category==='numbers')return `${tabs}<h2>${tr('numberPages')}</h2><p>${tr('numberPageHint')}</p>${selector}<div class="page-template-grid number-template-grid">${NUMBER_MODES.map((mode,i)=>`<button data-action="create-page" data-letter="A" data-template="numbers" data-number-mode="${mode}"><span class="number-template-art">${['3 · 3 · 3','🍎 🍎 · ③','✏️ ◯ ◯','1 · 2 · ?','●● · ●●●'][i]}</span><b>${tr(numberModeKey(mode))}</b></button>`).join('')}<button data-action="create-page" data-letter="A" data-template="numbers" data-section="count"><span class="number-template-art">🍎 · 🍎 · 🍎</span><b>${tr('count')}</b></button></div>`;
   const types=BLOCK_TYPES.filter(type=>!['hero','count','numbers'].includes(type));
   return `${tabs}<h2>${tr('languagePages')}</h2><p>${tr('languagePageHint')}</p>${selector}<h3 class="page-template-heading">${tr('letterTemplates')}</h3><div class="letter-picker">${alphabet(lang).map(l=>`<button class="letter-choice" data-action="create-page" data-letter="${l}">${l}<small>${l.toLocaleLowerCase(lang)}</small>${store.book.pages.some(p=>p.letter===l&&p.language===lang)?'<i>•</i>':''}</button>`).join('')}</div><h3 class="page-template-heading">${tr('languageTemplates')}</h3><div class="page-template-grid">${types.map(type=>`<button data-action="create-page" data-letter="A" data-section="${type}" data-kind="${['words','trace','find','draw'].includes(type)?'letter':'activity'}"><span>${sectionPreview(type,lang)}</span><b>${tr(blockKey(type))}</b></button>`).join('')}</div><div class="new-page-options"><button class="button button-quiet full" data-action="create-page" data-letter="A" data-blank="true">${icon('plus')}${tr('blankPage')}</button><button class="button button-quiet full" data-action="create-page" data-letter="A" data-kind="activity">${icon('sparkle')}${tr('activityPageButton')}</button><button class="button button-quiet full" data-action="full-alphabet">${icon('book')}${tr('fullAlphabet')}</button></div>`;
@@ -8381,6 +8634,9 @@ const {pageMarkup}=__modules["page-renderer.js"];
 const {questionFor, practiceDefaults, isCorrect, freePracticePage}=__modules["activities.js"];
 const {ActivityStore, ACTIVITY_STORAGE_KEY, dailyPuzzle, dailyStatus, dailyText}=__modules["daily-word.js"];
 const {randomSeed}=__modules["numeracy.js"];
+const {makeDesignElement, designGeometry, designHeight, prepareGraphic, MAX_GRAPHICS_CHARS}=__modules["custom-pages.js"];
+const {attachDesignPointers, designKeyboard}=__modules["design-editor.js"];
+const {designPageMarkup, designElementLabel}=__modules["custom-design.js"];
 const {TODDLER_ALPHABET_TEMPLATE, STARTER_BOOK_TEMPLATE, makeToddlerAlphabetBook, bookFromTemplate, randomizeBookWords}=__modules["book-templates.js"];
 const {phraseParts}=__modules["phrases.js"];
 const {clockReading, calendarWords}=__modules["time-learning.js"];
@@ -8399,14 +8655,20 @@ const routeView=()=>Object.keys(routes).find(view=>routes[view]===window.locatio
 const ui={serverBacked:!!storage?.status,view:routeView(),tab:'elements',selected:store.page.blocks.find(b=>b.type==='words')?.id||null,zoom:window.innerWidth<=650?Math.min(60,Math.floor((window.innerWidth-34)/640*20)*5):70,catalogFilter:freshFilter(store.page.language),sidebarFilter:freshFilter(store.page.language),pickerFilter:freshFilter(store.page.language),catalogLimit:36,sidebarLimit:24,pickerLimit:24,drag:null,editingElement:null,practice:null,question:null,recoveryDownloaded:false,daily:null,dailyDraft:'',dailyMessage:'',activityError:activityStore.error,discovered:0};
 const tr=(key,params)=>t(store.state.uiLocale,key,params);
 const currentBlock=()=>store.page.blocks.find(b=>b.id===ui.selected);
+const currentDesign=()=>store.page.elements?.find(e=>e.id===ui.selectedDesign);
 let modal=null,lastFocused=null,toastTimer,resizeTimer;
 
 function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3800);}
 function errorToast(error){const key=['otherTab','tooFewWords','noLetterWords','matchNeedLanguages','storageError'].includes(error.message)?error.message:'invalidFile';toast(tr(key,{letter:store.page.letter}));}
 function sizePaper(){const viewport=$('.paper-viewport'),paper=$('.paper-viewport>.learning-page');if(viewport&&paper)viewport.style.minHeight=`${paper.offsetHeight*ui.zoom/100}px`;}
-function renderPaper(){const viewport=$('.paper-viewport');if(!viewport)return;viewport.innerHTML=pageMarkup(store.page,store.book,{interactive:true,index:store.book.pages.findIndex(p=>p.id===store.page.id),selected:ui.selected,locale:store.state.uiLocale});requestAnimationFrame(sizePaper);}
+function renderPaper(){const viewport=$('.paper-viewport');if(!viewport)return;viewport.innerHTML=pageMarkup(store.page,store.book,{interactive:true,index:store.book.pages.findIndex(p=>p.id===store.page.id),selected:ui.selected,selectedDesign:ui.selectedDesign,locale:store.state.uiLocale});
+  if(store.page.kind==='custom'){
+    const thumbnail=$(`.page-filmstrip [data-id="${store.page.id}"] .custom-thumbnail`);if(thumbnail)thumbnail.innerHTML=designPageMarkup(store.page,store.book);
+    for(const e of store.page.elements){const label=$(`.design-layers [data-id="${e.id}"] span`);if(label)label.textContent=designElementLabel(e,store.book,store.state.uiLocale);}
+  }requestAnimationFrame(sizePaper);}
 function serverNotice(){return `<span>${tr(storage.status)}</span>${storage.status==='serverConflict'?`<button data-action="download-workspace-copy">${tr('downloadDeviceCopy')}</button><button data-action="use-server-copy" ${ui.serverBackupDownloaded?'':'disabled'}>${tr('useServerCopy')}</button>`:storage.status==='serverOffline'?`<button data-action="retry-server">${tr('retryServer')}</button>`:''}`;}
 function render(){
+  if(!store.page.elements?.some(e=>e.id===ui.selectedDesign))ui.selectedDesign=null;
   const stage=$('.canvas-stage'),position=stage?{top:stage.scrollTop,left:stage.scrollLeft}:null;
   if(window.location&&window.location.hash!==routes[ui.view])window.history?.replaceState(null,'',routes[ui.view]);
   document.documentElement.lang=store.state.uiLocale;
@@ -8430,11 +8692,13 @@ function renderModal(focus=true){
 function openModal(kind,options={}){lastFocused=document.activeElement;modal={kind,...options};document.body.classList.add('has-modal');renderModal();}
 function revealSelection(){requestAnimationFrame(()=>$('.learning-block.selected')?.scrollIntoView({behavior:'smooth',block:'nearest'}));}
 function addBlock(type,at=store.page.blocks.length){
+  if(store.page.kind==='custom'){toast(tr('customLearningHint'));return;}
   if(!BLOCK_TYPES.includes(type))return;if(store.page.blocks.length>=30){toast(tr('pageFull'));return;}
   const b=makeBlock(type,store.page);commit(()=>{store.page.blocks.splice(at,0,b);ui.selected=b.id;});revealSelection();
 }
 function wordDestination(){return (currentBlock()?.wordIds?currentBlock():store.page.blocks.find(b=>b.type==='words'))||null;}
 function addWord(id){
+  if(store.page.kind==='custom'){toast(tr('customLearningHint'));return false;}
   if(!getWord(id,store.book.customWords))return false;let target=wordDestination();
   if(!['count','numbers'].includes(target?.type)&&target?.wordIds.includes(id)){toast(tr('alreadyAdded'));return false;}
   if(!['count','numbers'].includes(target?.type)&&target?.wordIds.length>=12){toast(tr('sectionFull'));return false;}
@@ -8493,7 +8757,44 @@ async function speakText(text,lang){
 function updateResults(scope){const target=$(`#${scope}-results`);if(target)target.innerHTML=scope==='catalog'?catalogResults(store,ui):scope==='sidebar'?sidebarWords(store,ui):pickerResults(store,ui);}
 function readFilter(el){const scope=el.dataset.filterScope,filter=ui[`${scope}Filter`];if(!filter)return;filter[el.dataset.filter]=el.value;ui[`${scope}Limit`]=scope==='catalog'?36:24;if(el.dataset.filter==='lang'&&!alphabet(filter.lang).includes(filter.letter))filter.letter='';updateResults(scope);if(el.dataset.filter==='lang')render();}
 
+function addDesign(type,options={}){
+  if(store.page.kind!=='custom')return;
+  if(store.page.elements.length>=40){toast(tr('designLimit'));return;}
+  commit(()=>{const e=makeDesignElement(type,{text:tr('coverTitle'),...options});
+    if(type==='image'){const g=store.book.graphics.find(g=>g.id===e.graphicId);e.height=Math.min(65,Math.max(5,70*640/designHeight(store.book.paper)*g.height/g.width));}
+    store.page.elements.push(e);ui.selectedDesign=e.id;});
+}
+async function uploadDesignGraphic(file){
+  if(ui.designUploading||!file||store.page.kind!=='custom')return;
+  if(store.page.elements.length>=40){toast(tr('designLimit'));return;}
+  const pageId=store.page.id,bookId=store.book.id;ui.designUploading=true;toast(tr('graphicUploading'));
+  try{
+    const graphic=await prepareGraphic(file);
+    if(store.page.id!==pageId||store.book.id!==bookId){toast(tr('graphicCancelled'));return;}
+    const existing=store.book.graphics?.find(g=>g.data===graphic.data);
+    const total=store.state.books.reduce((n,b)=>n+(b.graphics||[]).reduce((sum,g)=>sum+g.data.length,0),0);
+    if(!existing&&(total+graphic.data.length>MAX_GRAPHICS_CHARS||(store.book.graphics?.length||0)>=30)){toast(tr('graphicBudget'));return;}
+    commit(()=>{store.book.graphics??=[];if(!existing)store.book.graphics.push(graphic);
+      const g=existing||graphic,e=makeDesignElement('image',{graphicId:g.id,alt:g.name});e.height=Math.min(65,Math.max(5,70*640/designHeight(store.book.paper)*g.height/g.width));store.page.elements.push(e);ui.selectedDesign=e.id;});toast(tr('changed'));
+  }catch{toast(tr('graphicInvalid'));}finally{ui.designUploading=false;}
+}
+function editDesignProperty(el){
+  const e=currentDesign();if(!e)return;const field=el.dataset.designProperty;
+  let value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;
+  if(el.type==='number'&&(!Number.isFinite(value)||el.value===''))return;
+  if(['x','y','width','height'].includes(field))Object.assign(e,designGeometry(e,{[field]:value}));
+  else {if(field==='opacity')value=Math.max(0,Math.min(100,value))/100;if(field==='rotation')value=Math.max(-180,Math.min(180,value));if(field==='fontSize')value=Math.max(6,Math.min(160,value));if(field==='radius')value=Math.max(0,Math.min(50,value));e[field]=value;}
+}
 const actions={
+  'add-design'(el){addDesign(el.dataset.type,{shape:el.dataset.shape});},
+  'reuse-graphic'(el){addDesign('image',{graphicId:el.dataset.id});},
+  'delete-graphic'(el){if(store.book.pages.some(p=>p.elements?.some(e=>e.graphicId===el.dataset.id)))return;commit(()=>store.book.graphics=store.book.graphics.filter(g=>g.id!==el.dataset.id));},
+  'select-design'(el){ui.selectedDesign=el.dataset.id;render();$(`[data-design-element="${ui.selectedDesign}"]`)?.focus({preventScroll:true});},
+  'deselect-design'(){ui.selectedDesign=null;render();},
+  'delete-design'(){const e=currentDesign();if(e)commit(()=>{store.page.elements=store.page.elements.filter(item=>item.id!==e.id);ui.selectedDesign=null;});},
+  'duplicate-design'(){const e=currentDesign();if(!e)return;if(store.page.elements.length>=40){toast(tr('designLimit'));return;}commit(()=>{const copy=designGeometry({...structuredClone(e),id:uid()},{x:e.x+2,y:e.y+2});store.page.elements.splice(store.page.elements.indexOf(e)+1,0,copy);ui.selectedDesign=copy.id;});},
+  'design-layer'(el){const e=currentDesign();if(!e)return;commit(()=>{const list=store.page.elements,i=list.indexOf(e),direction=el.dataset.direction;list.splice(i,1);list.splice(direction==='front'?list.length:direction==='back'?0:direction==='forward'?Math.min(i+1,list.length):Math.max(i-1,0),0,e);});},
+  'design-fill-page'(){const e=currentDesign();if(e?.type!=='image')return;commit(()=>{Object.assign(e,{x:0,y:0,width:100,height:100,rotation:0,fit:'cover'});const list=store.page.elements;list.splice(list.indexOf(e),1);list.unshift(e);});},
   'retry-server'(){storage?.flush?.();},
   'download-workspace-copy'(){download(JSON.stringify({format:'little-pages',version:2,books:store.state.books,state:store.state,activities:activityStore.state},null,2),'little-pages-device-workspace.json');ui.serverBackupDownloaded=true;render();},
   async 'use-server-copy'(){if(!ui.serverBackupDownloaded||!storage?.useServerCopy)return;try{await storage.useServerCopy();window.location.reload();}catch{toast(tr('serverOffline'));}},
@@ -8520,10 +8821,10 @@ const actions={
   'choose-book-template'(){openModal('choose-book-template');},
   'use-book-template'(el){if(store.state.books.length>=100){toast(tr('limitBooks'));return;}const id=el.dataset.id;if(![TODDLER_ALPHABET_TEMPLATE,STARTER_BOOK_TEMPLATE].includes(id)&&!store.state.books.some(book=>book.id===id&&book.isTemplate))return;openModal('new-book',{templateId:id});},
   'page-languages'(){openModal('page-languages');},
-  'page-settings'(){ui.selected=null;render();if(window.innerWidth<=900)$('.inspector')?.scrollIntoView({behavior:'smooth',block:'start'});},
+  'page-settings'(){ui.selected=null;ui.selectedDesign=null;render();if(window.innerWidth<=900)$('.inspector')?.scrollIntoView({behavior:'smooth',block:'start'});},
   'add-page'(){if(store.book.pages.length>=100){toast(tr('limitPages'));return;}openModal('add-page',{language:store.book.language});},
   'page-category'(el){modal.category=el.dataset.category;renderModal();},
-  'create-page'(el){if(store.book.pages.length>=100){toast(tr('limitPages'));return;}const p=makePage(el.dataset.letter,{language:modal.language,languages:store.book.languages,blank:el.dataset.blank==='true',kind:el.dataset.kind||'letter',template:el.dataset.template||''});if(el.dataset.section)p.blocks=[makeBlock(el.dataset.section,p)];if(el.dataset.numberMode)p.blocks[0].mode=el.dataset.numberMode;commit(()=>{store.book.pages.push(p);store.state.activePageId=p.id;ui.selected=p.template==='numbers'?p.blocks[0]?.id:null;ui.view='editor';});closeModal();},
+  'create-page'(el){if(store.book.pages.length>=100){toast(tr('limitPages'));return;}const p=makePage(el.dataset.letter,{language:modal.language,languages:store.book.languages,blank:el.dataset.blank==='true',kind:el.dataset.kind||'letter',template:el.dataset.template||'',designTemplate:el.dataset.designTemplate||'blank'});if(el.dataset.section)p.blocks=[makeBlock(el.dataset.section,p)];if(el.dataset.numberMode)p.blocks[0].mode=el.dataset.numberMode;commit(()=>{if(p.kind==='custom'&&p.designTemplate==='cover')store.book.pages.unshift(p);else store.book.pages.push(p);store.state.activePageId=p.id;ui.selectedDesign=null;ui.selected=p.template==='numbers'?p.blocks[0]?.id:null;ui.view='editor';});closeModal();},
   'full-alphabet'(){const language=modal.language,missing=alphabet(language).filter(letter=>!store.book.pages.some(p=>p.kind==='letter'&&p.language===language&&p.letter===letter));if(!missing.length){toast(tr('alphabetComplete'));return;}if(store.book.pages.length+missing.length>100){toast(tr('limitPages'));return;}commit(()=>{const pages=missing.map(letter=>makePage(letter,{language,languages:store.book.languages}));store.book.pages.push(...pages);store.state.activePageId=pages[0].id;ui.selected=null;ui.view='editor';});closeModal();toast(tr('changed'));},
   'select-page'(el){store.choosePage(el.dataset.id);ui.selected=null;render();$('.canvas-stage')?.scrollTo(0,0);},
   'add-block'(el){addBlock(el.dataset.type);},
@@ -8572,16 +8873,23 @@ const actions={
 
 document.addEventListener('click',event=>{
   const el=event.target.closest('[data-action]');if(el&&!el.disabled){const handler=actions[el.dataset.action];if(handler){try{handler(el,event);}catch(error){errorToast(error);}return;}}
+  if(store.page.kind==='custom'&&event.target.closest('[data-design-canvas]')){const item=event.target.closest('[data-design-element]');const id=item?.dataset.designElement||null;if(ui.selectedDesign!==id){ui.selectedDesign=id;render();}return;}
   const block=event.target.closest('[data-block-id]');if(block&&!event.target.closest('button')&&ui.selected!==block.dataset.blockId){ui.selected=block.dataset.blockId;render();}else if(event.target.closest('[data-page-canvas]')&&!block){ui.selected=null;render();}
 });
 document.addEventListener('input',event=>{
   const el=event.target;if(el.id==='daily-guess'){updateDailyDraft(el.value);return;}if(el.dataset.filter==='query'){readFilter(el);return;}
+  if(el.dataset.designProperty&&['text','alt'].includes(el.dataset.designProperty)){
+    try{const group=ui.editingElement===el;ui.editingElement=el;commit(()=>editDesignProperty(el),{repaint:false,recordHistory:!group});renderPaper();}catch(error){errorToast(error);}return;
+  }
   if(!el.matches('input[type="text"],input:not([type]),textarea')||!el.dataset.property&&!el.dataset.pageProperty)return;
   try{const group=ui.editingElement===el;ui.editingElement=el;commit(()=>{if(el.dataset.property){const b=currentBlock();if(b)b[el.dataset.property]=el.value;}else store.page[el.dataset.pageProperty]=el.value;},{repaint:false,recordHistory:!group});renderPaper();if(el.dataset.pageProperty==='title'){const title=$('.page-title [data-action="page-settings"]');if(title)title.innerHTML=`${esc(pageTitle(store.page))}${icon('pencil')}`;}}catch(error){errorToast(error);}
 });
 document.addEventListener('focusout',event=>{if(ui.editingElement===event.target)ui.editingElement=null;});
 document.addEventListener('change',event=>{
   const el=event.target;try{
+    if(el.dataset.designUpload){uploadDesignGraphic(el.files?.[0]);el.value='';return;}
+    if(el.dataset.designProperty){if(!['text','alt'].includes(el.dataset.designProperty))commit(()=>editDesignProperty(el));return;}
+    if(el.dataset.designBackground){commit(()=>store.page.background=el.value);return;}
     if(el.id==='ui-language'){store.changeLocale(el.value);render();if(modal)renderModal();return;}
     if(el.id==='activity-language'){activityStore.setLanguage(el.value);ui.daily=null;ui.dailyDraft='';ui.dailyMessage='';render();return;}
     if(el.dataset.filter){if(el.dataset.filter!=='query')readFilter(el);return;}
@@ -8613,6 +8921,7 @@ document.addEventListener('submit',event=>{
 });
 document.addEventListener('keydown',event=>{
   const editing=/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)||event.target.isContentEditable;
+  if(!editing&&!modal&&ui.view==='editor'&&designKeyboard(event,{store,ui,commit}))return;
   if(event.key==='Escape'&&modal){event.preventDefault();closeModal();return;}
   if(modal&&event.key==='Tab'){const items=[...$('#modal-root').querySelectorAll('button:not(:disabled),input,select,textarea,a[href]')].filter(el=>el.offsetParent!==null),first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}return;}
   if(ui.view==='daily'&&!modal&&!editing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){if(event.key==='Enter'&&event.target.tagName!=='BUTTON'){event.preventDefault();submitDaily();return;}if(event.key==='Backspace'){event.preventDefault();actions['daily-backspace']();return;}if(/^\p{L}$/u.test(event.key)){event.preventDefault();updateDailyDraft(ui.dailyDraft+event.key);return;}}
@@ -8644,6 +8953,7 @@ window.addEventListener('workspace-sync',()=>{if(storage?.status==='serverConfli
 window.addEventListener('hashchange',()=>{const next=routeView();if(next!==ui.view){if(modal)closeModal();ui.view=next;render();}});
 function scheduleDailyRollover(){const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);setTimeout(()=>{refreshDailyDate();scheduleDailyRollover();},next-now+100);}
 scheduleDailyRollover();
+attachDesignPointers({document,store,ui,commit,render});
 render();if(store.recoveryRaw!==null)openModal('recovery');else if(!store.error&&!store.persist())render();
 
 return {};

@@ -9,7 +9,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { databasePool, migrate } from '../db/database.mjs';
 import { importBatch, readCatalog } from '../db/catalog.mjs';
 import { requestHandler } from '../db/http.mjs';
-import { makeState } from '../dist/model.js';
+import { makeState, makePage } from '../dist/model.js';
+import { makeDesignElement } from '../dist/custom-pages.js';
 import { makeToddlerAlphabetBook, bookFromTemplate } from '../dist/book-templates.js';
 import { vocabulary } from '../dist/vocabulary.js';
 import { dailyPuzzle } from '../dist/daily-word.js';
@@ -169,6 +170,16 @@ test('PostgreSQL integration: migrations, repeatable imports, private workspaces
       const saved=await(await fetch(`${replicaOrigin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json();assert.deepEqual(saved.state,state);assert.equal(saved.state.books[0].isTemplate,true);assert.equal(saved.state.books[1].isTemplate,false);assert.equal(saved.state.books[1].pages.length,29);
       const bad=structuredClone(data);bad.state.books[0].isTemplate='true';
       assert.equal((await fetch(`${origin}/api/workspace`,{method:'PUT',headers:{'Content-Type':'application/json',Origin:origin,Cookie:sessionCookie,'If-Match':'1','X-Workspace-Id':created.workspaceId},body:JSON.stringify(bad)})).status,400);
+      assert.deepEqual((await(await fetch(`${origin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
+    });
+    await t.test('Uploaded cover graphics persist across replicas, and invalid graphics cannot overwrite saved books',async()=>{
+      const state=makeState(),book=state.books[0],cover=makePage('A',{kind:'custom',designTemplate:'cover'});
+      const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6M6sAAAAASUVORK5CYII=';
+      book.graphics=[{id:'graphic.test',name:'Family.png',data:png,width:1,height:1}];cover.elements.push(makeDesignElement('image',{graphicId:'graphic.test',alt:'Our family'}));book.pages.unshift(cover);state.activePageId=cover.id;
+      const data={state,activities:{version:1,language:'fr',games:{}}},response=await fetch(`${origin}/api/workspace`,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(data)});assert.equal(response.status,201);
+      const sessionCookie=response.headers.get('set-cookie').split(';')[0],created=await response.json();assert.deepEqual((await(await fetch(`${replicaOrigin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
+      const bad=structuredClone(data);bad.state.books[0].graphics[0].data='data:image/svg+xml,<svg onload="alert(1)"/>';
+      assert.equal((await fetch(`${origin}/api/workspace`,{method:'PUT',headers:{'Content-Type':'application/json',Origin:origin,Cookie:sessionCookie,'If-Match':String(created.revision),'X-Workspace-Id':created.workspaceId},body:JSON.stringify(bad)})).status,400);
       assert.deepEqual((await(await fetch(`${origin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
     });
     await t.test('Disposable browser fixtures isolate their books and remove only their own schema',async()=>{

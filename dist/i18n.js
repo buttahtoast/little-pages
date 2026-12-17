@@ -1,6 +1,63 @@
 import { LANGUAGES } from './vocabulary.js';
 // key | English | Deutsch | Italiano | Français | Español
 const rows = `
+customPages|Custom pages|Eigene Seiten|Pagine personalizzate|Pages personnalisées|Páginas personalizadas
+customLearningHint|Choose a learning page to add word sections. Custom pages use free text, shapes and your pictures.|Wähle eine Lernseite für Wortabschnitte. Eigene Seiten nutzen freie Texte, Formen und deine Bilder.|Scegli una pagina didattica per le sezioni di parole. Le pagine libere usano testi, forme e immagini tue.|Choisissez une page d’apprentissage pour les sections de mots. Les pages libres utilisent du texte, des formes et vos images.|Elige una página de aprendizaje para añadir secciones de palabras. Las páginas libres usan texto, formas y tus imágenes.
+customPage|Free design page|Freie Gestaltungsseite|Pagina a composizione libera|Page à créer librement|Página de diseño libre
+coverPage|Book cover|Buchcover|Copertina|Couverture|Portada
+customPagesHint|Create a cover or design a whole page with your own pictures and words.|Gestalte ein Cover oder eine ganze Seite mit eigenen Bildern und Texten.|Crea una copertina o un’intera pagina con immagini e testi tuoi.|Créez une couverture ou une page entière avec vos images et vos textes.|Crea una portada o una página completa con tus imágenes y textos.
+coverTitle|My little book|Mein kleines Buch|Il mio piccolo libro|Mon petit livre|Mi pequeño libro
+coverSubtitle|Made for little discoveries|Für kleine Entdeckungen|Per piccole scoperte|Pour de petites découvertes|Para pequeños descubrimientos
+designTools|Your page, your ideas|Deine Seite, deine Ideen|La tua pagina, le tue idee|Votre page, vos idées|Tu página, tus ideas
+designHint|Drag to move, use the corner to resize. Arrow keys move; Shift moves farther. Use the settings for precise placement.|Zum Verschieben ziehen, an der Ecke die Größe ändern. Pfeiltasten verschieben; mit Umschalt weiter. Die Einstellungen erlauben genaue Positionen.|Trascina per spostare e usa l’angolo per ridimensionare. Le frecce spostano; Maiusc aumenta il passo. Usa le impostazioni per posizioni precise.|Glissez pour déplacer et utilisez le coin pour redimensionner. Les flèches déplacent ; Maj augmente le pas. Les réglages permettent un placement précis.|Arrastra para mover y usa la esquina para cambiar el tamaño. Las flechas mueven; Mayús aumenta el paso. Usa los ajustes para colocar con precisión.
+addDesignText|Add text|Text hinzufügen|Aggiungi testo|Ajouter du texte|Añadir texto
+addDesignRectangle|Rectangle|Rechteck|Rettangolo|Rectangle|Rectángulo
+addDesignEllipse|Oval|Oval|Ovale|Ovale|Óvalo
+uploadGraphic|Upload a picture|Bild hochladen|Carica un’immagine|Importer une image|Subir una imagen
+graphicLibrary|Your pictures · tap to reuse|Deine Bilder · zum Wiederverwenden antippen|Le tue immagini · tocca per riutilizzarle|Vos images · touchez pour réutiliser|Tus imágenes · toca para reutilizar
+graphicInvalid|Choose a PNG, JPEG or WebP picture up to 20 MB and 40 megapixels.|Wähle ein PNG-, JPEG- oder WebP-Bild bis 20 MB und 40 Megapixel.|Scegli un’immagine PNG, JPEG o WebP fino a 20 MB e 40 megapixel.|Choisissez une image PNG, JPEG ou WebP de 20 Mo et 40 mégapixels maximum.|Elige una imagen PNG, JPEG o WebP de hasta 20 MB y 40 megapíxeles.
+graphicBudget|Picture storage is full. Reuse a picture or remove unused pictures from your picture library.|Der Bildspeicher ist voll. Verwende ein Bild erneut oder entferne ungenutzte Bilder aus deiner Bildersammlung.|Lo spazio per le immagini è pieno. Riutilizza un’immagine o rimuovi quelle inutilizzate dalla raccolta.|L’espace des images est plein. Réutilisez une image ou retirez les images inutilisées de votre bibliothèque.|El espacio para imágenes está lleno. Reutiliza una imagen o elimina las que no uses de tu biblioteca.
+graphicUploading|Preparing your picture…|Dein Bild wird vorbereitet…|Preparazione dell’immagine…|Préparation de votre image…|Preparando tu imagen…
+graphicCancelled|The page changed. Choose the picture again on the page you want.|Die Seite wurde gewechselt. Wähle das Bild auf der gewünschten Seite erneut.|La pagina è cambiata. Scegli di nuovo l’immagine nella pagina desiderata.|La page a changé. Choisissez à nouveau l’image sur la page souhaitée.|La página ha cambiado. Elige de nuevo la imagen en la página que quieras.
+designUploadHint|Pictures are optimized and saved inside your book, including backups. PNG, JPEG and WebP are supported.|Bilder werden optimiert und im Buch gespeichert, auch in Sicherungskopien. PNG, JPEG und WebP werden unterstützt.|Le immagini vengono ottimizzate e salvate nel libro, anche nei backup. Sono supportati PNG, JPEG e WebP.|Les images sont optimisées et conservées dans le livre, y compris les sauvegardes. PNG, JPEG et WebP sont acceptés.|Las imágenes se optimizan y se guardan en el libro, también en las copias de seguridad. Se admiten PNG, JPEG y WebP.
+designText|Text|Text|Testo|Texte|Texto
+designImage|Picture|Bild|Immagine|Image|Imagen
+designShape|Shape|Form|Forma|Forme|Forma
+designNoElements|Add a picture, text or a shape to get started.|Füge ein Bild, einen Text oder eine Form hinzu.|Aggiungi un’immagine, un testo o una forma per iniziare.|Ajoutez une image, du texte ou une forme pour commencer.|Añade una imagen, texto o una forma para empezar.
+designBackground|Page background|Seitenhintergrund|Sfondo della pagina|Fond de la page|Fondo de la página
+designPosition|Position & size (%)|Position und Größe (%)|Posizione e dimensioni (%)|Position et taille (%)|Posición y tamaño (%)
+designX|Left (%)|Links (%)|Sinistra (%)|Gauche (%)|Izquierda (%)
+designY|Top (%)|Oben (%)|Alto (%)|Haut (%)|Arriba (%)
+designWidth|Width (%)|Breite (%)|Larghezza (%)|Largeur (%)|Ancho (%)
+designHeight|Height (%)|Höhe (%)|Altezza (%)|Hauteur (%)|Alto (%)
+designRotation|Rotation (°)|Drehung (°)|Rotazione (°)|Rotation (°)|Rotación (°)
+designOpacity|Opacity (%)|Deckkraft (%)|Opacità (%)|Opacité (%)|Opacidad (%)
+designColor|Color|Farbe|Colore|Couleur|Color
+designFont|Typeface|Schriftart|Carattere|Police|Tipo de letra
+designFontSize|Text size|Textgröße|Dimensione del testo|Taille du texte|Tamaño del texto
+designFontrounded|Rounded|Rund|Arrotondato|Arrondie|Redondeada
+designFontserif|Book serif|Buchschrift|Con grazie|Avec empattements|Con serifas
+designFonthandwritten|Handwritten|Handschrift|Corsivo a mano|Manuscrite|Manuscrita
+designFontplain|Simple|Schlicht|Semplice|Simple|Sencilla
+designBold|Bold|Fett|Grassetto|Gras|Negrita
+designItalic|Italic|Kursiv|Corsivo|Italique|Cursiva
+designAlign|Text alignment|Textausrichtung|Allineamento del testo|Alignement du texte|Alineación del texto
+designAlignleft|Left|Links|A sinistra|À gauche|Izquierda
+designAligncenter|Center|Zentriert|Al centro|Centré|Centro
+designAlignright|Right|Rechts|A destra|À droite|Derecha
+designFit|Picture framing|Bildanpassung|Inquadratura|Cadrage|Encuadre
+designFitcontain|Show the whole picture|Ganzes Bild anzeigen|Mostra l’immagine intera|Afficher l’image entière|Mostrar toda la imagen
+designFitcover|Fill the frame · crop edges|Rahmen füllen · Ränder zuschneiden|Riempi il riquadro · ritaglia i bordi|Remplir le cadre · rogner les bords|Llenar el marco · recortar bordes
+designAlt|Picture description|Bildbeschreibung|Descrizione dell’immagine|Description de l’image|Descripción de la imagen
+designRadius|Round corners (%)|Runde Ecken (%)|Angoli arrotondati (%)|Coins arrondis (%)|Esquinas redondeadas (%)
+designLayer|Layers · front to back|Ebenen · vorne nach hinten|Livelli · dal primo all’ultimo|Calques · de l’avant vers l’arrière|Capas · de delante hacia atrás
+designForward|Bring forward|Eine Ebene vor|Porta avanti|Avancer|Adelantar
+designBackward|Send backward|Eine Ebene zurück|Porta indietro|Reculer|Retroceder
+designFront|Bring to front|Ganz nach vorne|Porta in primo piano|Mettre au premier plan|Traer al frente
+designBack|Send to back|Ganz nach hinten|Porta in fondo|Mettre à l’arrière-plan|Enviar al fondo
+designFillPage|Use as page background|Als Seitenhintergrund verwenden|Usa come sfondo della pagina|Utiliser comme fond de page|Usar como fondo de página
+designResize|Resize this element|Größe dieses Elements ändern|Ridimensiona questo elemento|Redimensionner cet élément|Cambiar el tamaño de este elemento
+designLimit|This page has 40 elements. Remove one before adding another.|Diese Seite hat 40 Elemente. Entferne eines, bevor du ein weiteres hinzufügst.|Questa pagina ha 40 elementi. Rimuovine uno prima di aggiungerne un altro.|Cette page contient 40 éléments. Retirez-en un avant d’en ajouter un autre.|Esta página tiene 40 elementos. Elimina uno antes de añadir otro.
 bookTemplates|Book templates|Buchvorlagen|Modelli di libro|Modèles de livre|Plantillas de libro
 bookTemplate|Template|Vorlage|Modello|Modèle|Plantilla
 readyMadeTemplate|Ready to make your own|Bereit für eure Ideen|Pronto da personalizzare|Prêt à personnaliser|Listo para personalizar

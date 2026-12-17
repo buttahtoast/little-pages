@@ -26,6 +26,20 @@ function appHarness({width=1440,raw=null,savedValues=null,hash=''}={}){
   return {api:context.api,nodes,events,windowEvents,window,values,downloads,submit:(id,fields)=>events.submit({preventDefault(){},target:{id,fields}})};
 }
 const fake=dataset=>({dataset});
+test('Parents add a custom cover, design and layer elements, undo edits, and restore it after reload',()=>{
+  const h=appHarness();h.api.actions['add-page']();h.api.actions['page-category'](fake({category:'custom'}));
+  assert.match(h.nodes.get('#modal-root').innerHTML,/data-design-template="cover"/);
+  h.api.actions['create-page'](fake({kind:'custom',letter:'A',designTemplate:'cover'}));
+  assert.equal(h.api.store.book.pages[0].kind,'custom');assert.equal(h.api.store.page.elements.length,3);assert.match(h.nodes.get('#app').innerHTML,/design-sidebar/);
+  h.api.actions['add-design'](fake({type:'text'}));let id=h.api.ui.selectedDesign;const count=h.api.store.page.elements.length;
+  const layer={textContent:''},thumb={innerHTML:''};h.nodes.set(`.design-layers [data-id="${id}"] span`,layer);h.nodes.set(`.page-filmstrip [data-id="${h.api.store.page.id}"] .custom-thumbnail`,thumb);h.nodes.set('.paper-viewport',{innerHTML:''});
+  h.events.input({target:{dataset:{designProperty:'text'},value:'For little discoveries <3',type:'textarea'}});assert.equal(h.api.store.page.elements.at(-1).text,'For little discoveries <3');assert.equal(layer.textContent,'For little discoveries <3');assert.match(thumb.innerHTML,/For little discoveries &lt;3/);
+  h.events.change({target:{dataset:{designProperty:'width'},value:'150',type:'number'}});assert.equal(h.api.store.page.elements.at(-1).width,100);assert.equal(h.api.store.page.elements.at(-1).x,0);
+  h.api.actions['design-layer'](fake({direction:'back'}));assert.equal(h.api.store.page.elements[0].id,id);
+  h.api.actions['duplicate-design']();assert.equal(h.api.store.page.elements.length,count+1);assert.notEqual(h.api.ui.selectedDesign,id);
+  h.api.actions['delete-design']();assert.equal(h.api.store.page.elements.length,count);h.api.actions.undo();assert.equal(h.api.store.page.elements.length,count+1);
+  const restored=appHarness({savedValues:h.values,hash:'#editor'});assert.equal(restored.api.store.page.kind,'custom');assert.ok(restored.api.store.page.elements.some(e=>e.text==='For little discoveries <3'));assert.match(restored.nodes.get('#app').innerHTML,/custom-page/);
+});
 test('Parents create a complete toddler alphabet book, save it as a template, and make an independent child’s copy',()=>{
   const h=appHarness(),original=JSON.stringify(h.api.store.book);h.api.actions['new-book']();
   assert.match(h.nodes.get('#modal-root').innerHTML,/template-word-mode/);
