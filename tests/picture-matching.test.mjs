@@ -29,13 +29,26 @@ test('Missing translations and duplicate labels do not promote distractors into 
  const html=pictureMatchingMarkup(block,page,book);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img src=x/);
  block.wordIds=[];assert.match(pictureMatchingMarkup(block,page,book),/Add picture words/);validateBooks([book]);
 });
-test('Matching controls and compact layout survive backups, independent templates and custom-word page copies',()=>{
+test('Matching controls and workbook layout survive backups, independent templates and custom-word page copies',()=>{
  const book=makeBook('Source'),page=book.pages[0],block=makeBlock('picture-match',page);page.blocks=[block];page.layout='workbook';
  book.customWords=[{id:'custom.toy',pos:'noun',emoji:'✨',translations:{en:'My toy'}}];block.wordIds=['custom.toy','noun.cat'];block.pictureCount=1;block.arrangement='cards';block.layoutSeed=77;
  assert.deepEqual(importBackup(exportBackup(book))[0],book);
  const copy=bookFromTemplate(book,{randomize:true,seed:8});validateBooks([book,copy]);assert.equal(copy.pages[0].layout,'workbook');assert.equal(copy.pages[0].blocks[0].layoutSeed,77);assert.notEqual(copy.pages[0].blocks[0].wordIds[0],'custom.toy');assert.equal(copy.customWords[0].translations.en,'My toy');
  const destination=makeBook('Destination');const moved=copyPageToBook(page,book,destination);assert.equal(moved.layout,'workbook');assert.ok(destination.customWords.some(w=>w.id===moved.blocks[0].wordIds[0]));validateBooks([book,destination]);
  for(const mutate of [b=>b.pages[0].layout='evil',b=>b.pages[0].blocks[0].pictureCount=0,b=>b.pages[0].blocks[0].pictureCount=5,b=>b.pages[0].blocks[0].pictureCount=1.5,b=>b.pages[0].blocks[0].arrangement='evil',b=>b.pages[0].blocks[0].wordIds=['noun.missing']]){const invalid=structuredClone(book);mutate(invalid);assert.throws(()=>validateBooks([invalid]),/invalidFile/);}
+});
+test('Workbook tracing leaves room for independent marks and follows the book paper size without changing saved content',()=>{
+ for(const language of ['en','de','it','fr','es']){
+  const book=makeBook('Room to learn',language),page=book.pages[0],trace=makeBlock('trace',page);
+  page.blocks=[trace];page.layout='workbook';trace.case='both';const before=structuredClone(book);
+  const html=pageMarkup(page,book);
+  assert.equal(html.match(/<div class="tracing-line">(.*?)<\/div>/)[1].match(/<span>/g).length,4);
+  assert.match(html,/trace-free-line" role="img" aria-label="[^"]+"/);assert.doesNotMatch(html,/undefined/);
+  assert.match(html,/data-paper="a4"/);assert.match(html,/--sheet-height:905\.1428571428571px/);assert.deepEqual(book,before);
+  book.paper='letter';assert.match(pageMarkup(page,book),/data-paper="letter"/);assert.match(pageMarkup(page,book),/--sheet-height:828\.2352941176471px/);
+  page.layout='standard';const standard=pageMarkup(page,book);assert.doesNotMatch(standard,/trace-free-line/);
+  assert.equal(standard.match(/<div class="tracing-line">(.*?)<\/div>/)[1].match(/<span>/g).length,6);
+ }
 });
 test('Every reviewed alphabet letter receives tracing, genuine picture-to-word matching and a varied third task on that page',()=>{
  for(const language of ['en','de','it','fr','es']){

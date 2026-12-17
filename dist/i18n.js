@@ -329,7 +329,8 @@ matchingPictureCount|Number of pictures|Anzahl der Bilder|Numero di figure|Nombr
 matchingWordsHint|The first words supply the pictures. All words become choices. Add an extra word for a distractor.|Die ersten Wörter liefern die Bilder. Alle Wörter sind zur Auswahl. Ein zusätzliches Wort kann ablenken.|Le prime parole forniscono le figure. Tutte le parole sono tra le scelte. Aggiungi una parola in più come alternativa.|Les premiers mots fournissent les images. Tous les mots sont proposés. Ajoutez un mot de plus comme autre choix.|Las primeras palabras aportan las imágenes. Todas aparecen como opciones. Añade otra palabra como alternativa.
 pageLayout|Page layout|Seitenlayout|Impaginazione|Mise en page|Diseño de página
 standardLayout|Spacious picture page|Großzügige Bilderseite|Pagina illustrata spaziosa|Page d’images aérée|Página de imágenes espaciosa
-workbookLayout|Compact activity sheet|Kompaktes Übungsblatt|Scheda di attività compatta|Fiche d’activités compacte|Ficha de actividades compacta
+workbookLayout|Full-page activities|Ganzseitiges Übungsblatt|Attività a pagina intera|Activités pleine page|Actividades a página completa
+traceFreeSpace|Space for your own marks|Platz für deine eigenen Spuren|Spazio per i tuoi segni|Espace pour tes propres traces|Espacio para tus propios trazos
 workbookTraceHint|Try with a finger or crayon|Mit Finger oder Wachsmalstift versuchen|Prova con un dito o un pastello|Essaie avec un doigt ou un crayon|Prueba con un dedo o una cera
 letterDrawing|Draw or add colour|Malen oder bunt machen|Disegna o colora|Dessine ou colorie|Dibuja o colorea
 match|Match the words|Wörter zuordnen|Abbina le parole|Associer les mots|Relaciona las palabras
