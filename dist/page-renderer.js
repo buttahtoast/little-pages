@@ -6,7 +6,7 @@ import { esc, icon, iconButton, themeStyle } from './ui-utils.js';
 import { countingCells, hashSeed, numberIds, numberChoices, numberSequence, comparisonNumbers, numberModeKey } from './numeracy.js';
 import { designHeight } from './custom-pages.js';
 import { pictureMatchingMarkup } from './picture-matching.js';
-import { traceGlyphMarkup } from './tracing.js';
+import { traceGlyphMarkup, headingGlyphMarkup } from './tracing.js';
 
 export function translatedWord(word,lang){return label(word,lang)||'—';}
 function languageLabel(lang){return `<span class="language-code">${lang.toUpperCase()}</span>`;}
@@ -26,9 +26,9 @@ export function blockBody(b,p,book,{answers=false}={}){
   const activityHeading=name=>`<div class="activity-heading">${icon(name)}<h2>${heading}</h2></div>`;
   switch(b.type){
     case 'picture-match':return pictureMatchingMarkup(b,p,book,{answers});
-    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${traceGlyphMarkup(p.letter+p.letter.toLocaleLowerCase(lang),{heading:true})}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
+    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${headingGlyphMarkup(p.letter,p.letter.toLocaleLowerCase(lang))}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
     case 'words':return `<div class="word-section"><div class="section-eyebrow"><span></span>${heading}<span></span></div><div class="word-grid columns-${b.columns}">${words.map((w,i)=>wordCard(w,p,{translations:b.showTranslations,showLabel:b.showLabels,index:i})).join('')||`<p class="empty-word-grid">${tr('noLetterWords',{letter:p.letter})}</p>`}</div></div>`;
-    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line" style="--trace-columns:${amount}">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
+    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
     case 'find':return `<div class="find-section">${activityHeading('search')}<p>${tr('findHint',{letter:p.letter})}</p><div class="find-letters">${[p.letter,'B','C',p.letter,'D',p.letter,'M','S',p.letter].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`;
     case 'draw':return `<div class="draw-section">${p.layout==='workbook'?`<div class="activity-heading">${icon('pencil')}<h2>${tr('letterDrawing')}</h2></div>`:activityHeading('pencil')}<div class="drawing-area"><span>${tr('drawHint')} ✧</span></div></div>`;
     case 'text':return `<div class="note-section"><span>✳</span><div><h2>${heading}</h2><p>${esc(b.text||tr('noteDefault'))}</p></div></div>`;

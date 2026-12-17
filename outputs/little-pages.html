@@ -179,9 +179,10 @@
 @media print{.learning-page .letter-only-hero{height:20mm}.learning-page .letter-only-hero .hero-letter{font-size:18mm}.learning-page .letter-only-hero .hero-letter span{font-size:16mm}.picture-match-solution{font-size:3.5mm}}
 
 .learning-page .letter-only-hero .spark-one{left:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-one{right:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-two{right:21%;bottom:14%;transform:scale(.65)}.learning-page .letter-only-hero .hero-bottom-spark{left:21%;bottom:12%;transform:scale(.65)}
-.learning-page .tracing-line{display:grid;grid-template-columns:repeat(var(--trace-columns,6),minmax(0,1fr));align-items:stretch;padding:0;border-top:1px solid #e7deee;border-bottom:1px solid #e7deee;background:linear-gradient(to bottom,transparent calc(50% - .5px),#e7deee calc(50% - .5px),#e7deee calc(50% + .5px),transparent calc(50% + .5px))}.tracing-line>.tracing-glyph{display:block;width:100%;height:100%;min-width:0}.tracing-glyph text{letter-spacing:0}
-
-.learning-page .letter-only-hero .hero-letter{width:150px;height:100%;display:flex;align-items:center;justify-content:center}.hero-letter>.heading-glyph{width:100%;height:100%;display:block}
+/* Keep the existing writing rows and type sizes; move only the outlines. */
+.learning-page .tracing-line{padding:0;border-top:1px solid transparent}.tracing-line>.trace-letter{height:100%;display:inline-block}.trace-measure{visibility:hidden}.trace-letter>.tracing-glyph{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.trace-letter .tracing-glyph text{font:inherit;letter-spacing:inherit;-webkit-text-stroke:0}
+.learning-page .letter-only-hero .hero-letter{height:100%;position:relative;display:inline-flex;align-items:center}.learning-page .letter-only-hero .hero-letter>.heading-measure{visibility:hidden;font-size:inherit;font-weight:inherit;margin:0}.hero-letter>.heading-glyph{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.heading-glyph text{font:inherit}.learning-page .letter-only-hero .heading-lower{font-size:58px;font-weight:800}
+@media print{.learning-page .letter-only-hero .heading-lower{font-size:16mm}}
 </style>
   <script type="module">const __modules=Object.create(null);
 __modules["data/lexicon.js"]=(()=>{
@@ -1933,32 +1934,33 @@ return {pictureMatching,pictureMatchingMarkup};
 __modules["tracing.js"]=(()=>{
 const traceEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function traceGlyphMarkup(value,{number=false,heading=false}={}){
- return `<svg class="tracing-glyph${number?' number-trace-shape':''}${heading?' heading-glyph':''}" viewBox="0 0 ${heading?160:110} 115" role="img" aria-label="${traceEscape(value)}"><text x="${heading?80:55}" y="57.5" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="${heading?900:750}" font-size="94" letter-spacing="0" font-kerning="none" fill="${heading?'currentColor':'none'}" stroke="${heading?'none':'#bcb0cc'}" stroke-width="1"${number?' stroke-dasharray="1.4 2.3"':''}>${traceEscape(value)}</text></svg>`;
+function traceGlyphMarkup(value,{number=false}={}){
+ const glyph=traceEscape(value);
+ if(number)return `<svg class="tracing-glyph number-trace-shape" viewBox="0 0 110 115" role="img" aria-label="${glyph}"><text x="55" y="57.5" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="800" font-size="94" fill="none" stroke="#8b8192" stroke-width="1.1" stroke-dasharray="1.4 2.3">${glyph}</text></svg>`;
+ // Keep the original character width, font size and flex spacing.
+ return `<span class="trace-letter"><span class="trace-measure" aria-hidden="true">${glyph}</span><svg class="tracing-glyph" role="img" aria-label="${glyph}"><text x="0" y="50%" dominant-baseline="central" fill="white" stroke="#bcb0cc" stroke-width="1">${glyph}</text></svg></span>`;
 }
 
-// Center the visible ink, including accents and descenders, rather than the
-// font's line box. The same viewBox scales with each writing row.
-function tracePlacement(metrics,width=110,height=115,inset=10){
- const {actualBoundingBoxLeft:left,actualBoundingBoxRight:right,actualBoundingBoxAscent:ascent,actualBoundingBoxDescent:descent}=metrics;
- if(![left,right,ascent,descent].every(Number.isFinite)||left+right<=0||ascent+descent<=0)return null;
- const scale=Math.min(1,(width-2*inset)/(left+right),(height-2*inset)/(ascent+descent));
- return {x:width/2+scale*(left-right)/2,y:height/2+scale*(ascent-descent)/2,scale};
+function headingGlyphMarkup(upper,lower){
+ return `<span class="heading-measure" aria-hidden="true">${traceEscape(upper)}<span>${traceEscape(lower)}</span></span><svg class="heading-glyph" role="img" aria-label="${traceEscape(upper+lower)}"><text x="0" y="50%" dominant-baseline="central" fill="currentColor">${traceEscape(upper)}</text><text class="heading-lower" x="0" y="50%" dominant-baseline="central" fill="currentColor">${traceEscape(lower)}</text></svg>`;
+}
+
+function traceOffset(metrics){
+ const {actualBoundingBoxAscent:ascent,actualBoundingBoxDescent:descent}=metrics;
+ return Number.isFinite(ascent)&&Number.isFinite(descent)&&ascent+descent>0?(ascent-descent)/2:null;
 }
 
 function alignTracing(root){
  const doc=root?.ownerDocument||root,view=doc?.defaultView;
  if(!view?.getComputedStyle||!doc.createElement||!root?.querySelectorAll)return;
- const glyphs=root.querySelectorAll('.tracing-glyph');if(!glyphs.length)return;
+ const glyphs=root.querySelectorAll('.tracing-glyph,.heading-glyph');if(!glyphs.length)return;
  const context=doc.createElement('canvas').getContext?.('2d');if(!context)return;
- context.textAlign='left';context.textBaseline='alphabetic';context.fontKerning='none';
+ context.textAlign='left';context.textBaseline='alphabetic';
  for(const svg of glyphs){
-  const text=svg.querySelector('text');if(!text)continue;
-  const style=view.getComputedStyle(text);context.font=`${style.fontStyle} ${style.fontWeight} 94px ${style.fontFamily}`;
-  const [, ,width,height]=(svg.getAttribute?.('viewBox')||'0 0 110 115').split(/\s+/).map(Number);
-  const placement=tracePlacement(context.measureText(text.textContent),width,height);if(!placement)continue;
-  text.setAttribute('x','0');text.setAttribute('y','0');text.setAttribute('text-anchor','start');text.setAttribute('dominant-baseline','alphabetic');
-  text.setAttribute('transform',`translate(${placement.x} ${placement.y}) scale(${placement.scale})`);
+  const texts=Array.from(svg.querySelectorAll('text'));
+  const metrics=texts.map(text=>{const style=view.getComputedStyle(text);context.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize||'94px'} ${style.fontFamily}`;return context.measureText(text.textContent);});
+  const heading=texts.length===2,combined=heading?{actualBoundingBoxAscent:Math.max(...metrics.map(m=>m.actualBoundingBoxAscent)),actualBoundingBoxDescent:Math.max(...metrics.map(m=>m.actualBoundingBoxDescent))}:null;
+  texts.forEach((text,index)=>{const offset=traceOffset(combined||metrics[index]);if(offset===null)return;text.setAttribute('dominant-baseline','alphabetic');text.setAttribute('dy',String(offset));if(heading&&index===1)text.setAttribute('dx',String(metrics[0].width+2));});
  }
 }
 
@@ -1969,7 +1971,7 @@ function installTracing(root){
  return update;
 }
 
-return {traceGlyphMarkup,tracePlacement,alignTracing,installTracing};
+return {traceGlyphMarkup,headingGlyphMarkup,traceOffset,alignTracing,installTracing};
 })();
 __modules["custom-design.js"]=(()=>{
 const {DESIGN_FONTS, designHeight, graphicDataValid}=__modules["custom-pages.js"];
@@ -2017,7 +2019,7 @@ const {esc, icon, iconButton, themeStyle}=__modules["ui-utils.js"];
 const {countingCells, hashSeed, numberIds, numberChoices, numberSequence, comparisonNumbers, numberModeKey}=__modules["numeracy.js"];
 const {designHeight}=__modules["custom-pages.js"];
 const {pictureMatchingMarkup}=__modules["picture-matching.js"];
-const {traceGlyphMarkup}=__modules["tracing.js"];
+const {traceGlyphMarkup, headingGlyphMarkup}=__modules["tracing.js"];
 function translatedWord(word,lang){return label(word,lang)||'—';}
 function languageLabel(lang){return `<span class="language-code">${lang.toUpperCase()}</span>`;}
 function wordCard(word,p,{translations=false,showLabel=true,index=0}={}){
@@ -2036,9 +2038,9 @@ function blockBody(b,p,book,{answers=false}={}){
   const activityHeading=name=>`<div class="activity-heading">${icon(name)}<h2>${heading}</h2></div>`;
   switch(b.type){
     case 'picture-match':return pictureMatchingMarkup(b,p,book,{answers});
-    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${traceGlyphMarkup(p.letter+p.letter.toLocaleLowerCase(lang),{heading:true})}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
+    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${headingGlyphMarkup(p.letter,p.letter.toLocaleLowerCase(lang))}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
     case 'words':return `<div class="word-section"><div class="section-eyebrow"><span></span>${heading}<span></span></div><div class="word-grid columns-${b.columns}">${words.map((w,i)=>wordCard(w,p,{translations:b.showTranslations,showLabel:b.showLabels,index:i})).join('')||`<p class="empty-word-grid">${tr('noLetterWords',{letter:p.letter})}</p>`}</div></div>`;
-    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line" style="--trace-columns:${amount}">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
+    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
     case 'find':return `<div class="find-section">${activityHeading('search')}<p>${tr('findHint',{letter:p.letter})}</p><div class="find-letters">${[p.letter,'B','C',p.letter,'D',p.letter,'M','S',p.letter].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`;
     case 'draw':return `<div class="draw-section">${p.layout==='workbook'?`<div class="activity-heading">${icon('pencil')}<h2>${tr('letterDrawing')}</h2></div>`:activityHeading('pencil')}<div class="drawing-area"><span>${tr('drawHint')} ✧</span></div></div>`;
     case 'text':return `<div class="note-section"><span>✳</span><div><h2>${heading}</h2><p>${esc(b.text||tr('noteDefault'))}</p></div></div>`;

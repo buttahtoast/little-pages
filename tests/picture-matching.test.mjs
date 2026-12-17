@@ -22,7 +22,7 @@ test('Picture matching uses stable concept pairs in every language, with separat
 });
 test('Letter headings contain only the letter pair, including accented initials',()=>{
  const book=makeBook('Letters','es'),page=book.pages[0];page.letter='Ñ';page.blocks=[makeBlock('hero',page)];page.blocks[0].title='A parent heading';
- const html=pageMarkup(page,book);assert.match(html,/<h1 class="hero-letter"><svg[^>]*aria-label="Ññ"/);assert.match(html,/hero-spark[^>]+aria-hidden="true"/);assert.doesNotMatch(html,/hero-eyebrow|A parent heading/);assert.equal(page.blocks[0].title,'A parent heading');
+ const html=pageMarkup(page,book);assert.match(html,/<h1 class="hero-letter">[\s\S]*?<svg[^>]*aria-label="Ññ"/);assert.match(html,/hero-spark[^>]+aria-hidden="true"/);assert.doesNotMatch(html,/hero-eyebrow|A parent heading/);assert.equal(page.blocks[0].title,'A parent heading');
 });
 test('Missing translations and duplicate labels do not promote distractors into picture targets; custom text is escaped',()=>{
  const book=makeBook('Custom'),page=book.pages[0],block=makeBlock('picture-match',page);page.blocks=[block];

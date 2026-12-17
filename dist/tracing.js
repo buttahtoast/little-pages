@@ -1,31 +1,32 @@
 const traceEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export function traceGlyphMarkup(value,{number=false,heading=false}={}){
- return `<svg class="tracing-glyph${number?' number-trace-shape':''}${heading?' heading-glyph':''}" viewBox="0 0 ${heading?160:110} 115" role="img" aria-label="${traceEscape(value)}"><text x="${heading?80:55}" y="57.5" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="${heading?900:750}" font-size="94" letter-spacing="0" font-kerning="none" fill="${heading?'currentColor':'none'}" stroke="${heading?'none':'#bcb0cc'}" stroke-width="1"${number?' stroke-dasharray="1.4 2.3"':''}>${traceEscape(value)}</text></svg>`;
+export function traceGlyphMarkup(value,{number=false}={}){
+ const glyph=traceEscape(value);
+ if(number)return `<svg class="tracing-glyph number-trace-shape" viewBox="0 0 110 115" role="img" aria-label="${glyph}"><text x="55" y="57.5" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="800" font-size="94" fill="none" stroke="#8b8192" stroke-width="1.1" stroke-dasharray="1.4 2.3">${glyph}</text></svg>`;
+ // Keep the original character width, font size and flex spacing.
+ return `<span class="trace-letter"><span class="trace-measure" aria-hidden="true">${glyph}</span><svg class="tracing-glyph" role="img" aria-label="${glyph}"><text x="0" y="50%" dominant-baseline="central" fill="white" stroke="#bcb0cc" stroke-width="1">${glyph}</text></svg></span>`;
 }
 
-// Center the visible ink, including accents and descenders, rather than the
-// font's line box. The same viewBox scales with each writing row.
-export function tracePlacement(metrics,width=110,height=115,inset=10){
- const {actualBoundingBoxLeft:left,actualBoundingBoxRight:right,actualBoundingBoxAscent:ascent,actualBoundingBoxDescent:descent}=metrics;
- if(![left,right,ascent,descent].every(Number.isFinite)||left+right<=0||ascent+descent<=0)return null;
- const scale=Math.min(1,(width-2*inset)/(left+right),(height-2*inset)/(ascent+descent));
- return {x:width/2+scale*(left-right)/2,y:height/2+scale*(ascent-descent)/2,scale};
+export function headingGlyphMarkup(upper,lower){
+ return `<span class="heading-measure" aria-hidden="true">${traceEscape(upper)}<span>${traceEscape(lower)}</span></span><svg class="heading-glyph" role="img" aria-label="${traceEscape(upper+lower)}"><text x="0" y="50%" dominant-baseline="central" fill="currentColor">${traceEscape(upper)}</text><text class="heading-lower" x="0" y="50%" dominant-baseline="central" fill="currentColor">${traceEscape(lower)}</text></svg>`;
+}
+
+export function traceOffset(metrics){
+ const {actualBoundingBoxAscent:ascent,actualBoundingBoxDescent:descent}=metrics;
+ return Number.isFinite(ascent)&&Number.isFinite(descent)&&ascent+descent>0?(ascent-descent)/2:null;
 }
 
 export function alignTracing(root){
  const doc=root?.ownerDocument||root,view=doc?.defaultView;
  if(!view?.getComputedStyle||!doc.createElement||!root?.querySelectorAll)return;
- const glyphs=root.querySelectorAll('.tracing-glyph');if(!glyphs.length)return;
+ const glyphs=root.querySelectorAll('.tracing-glyph,.heading-glyph');if(!glyphs.length)return;
  const context=doc.createElement('canvas').getContext?.('2d');if(!context)return;
- context.textAlign='left';context.textBaseline='alphabetic';context.fontKerning='none';
+ context.textAlign='left';context.textBaseline='alphabetic';
  for(const svg of glyphs){
-  const text=svg.querySelector('text');if(!text)continue;
-  const style=view.getComputedStyle(text);context.font=`${style.fontStyle} ${style.fontWeight} 94px ${style.fontFamily}`;
-  const [, ,width,height]=(svg.getAttribute?.('viewBox')||'0 0 110 115').split(/\s+/).map(Number);
-  const placement=tracePlacement(context.measureText(text.textContent),width,height);if(!placement)continue;
-  text.setAttribute('x','0');text.setAttribute('y','0');text.setAttribute('text-anchor','start');text.setAttribute('dominant-baseline','alphabetic');
-  text.setAttribute('transform',`translate(${placement.x} ${placement.y}) scale(${placement.scale})`);
+  const texts=Array.from(svg.querySelectorAll('text'));
+  const metrics=texts.map(text=>{const style=view.getComputedStyle(text);context.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize||'94px'} ${style.fontFamily}`;return context.measureText(text.textContent);});
+  const heading=texts.length===2,combined=heading?{actualBoundingBoxAscent:Math.max(...metrics.map(m=>m.actualBoundingBoxAscent)),actualBoundingBoxDescent:Math.max(...metrics.map(m=>m.actualBoundingBoxDescent))}:null;
+  texts.forEach((text,index)=>{const offset=traceOffset(combined||metrics[index]);if(offset===null)return;text.setAttribute('dominant-baseline','alphabetic');text.setAttribute('dy',String(offset));if(heading&&index===1)text.setAttribute('dx',String(metrics[0].width+2));});
  }
 }
 
