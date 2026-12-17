@@ -319,6 +319,19 @@ find|Find the letter|Buchstaben suchen|Trova la lettera|Trouver la lettre|Encuen
 draw|Drawing space|Platz zum Malen|Spazio per disegnare|Espace de dessin|Espacio para dibujar
 text|Text & notes|Text & Notizen|Testo e note|Texte et notes|Texto y notas
 translate|One word, many languages|Ein Wort, viele Sprachen|Una parola, tante lingue|Un mot, plusieurs langues|Una palabra, muchos idiomas
+pictureMatch|Match picture to word|Bild und Wort zuordnen|Abbina figura e parola|Associer image et mot|Relaciona imagen y palabra
+pictureMatchHint|An adult reads the words. Point or draw a line from each picture to its word. Some words may be unused.|Ein Erwachsener liest die Wörter vor. Zeige auf das passende Wort oder verbinde Bild und Wort. Manche Wörter bleiben übrig.|Un adulto legge le parole. Indica o collega ogni figura alla sua parola. Alcune parole possono restare inutilizzate.|Un adulte lit les mots. Montre ou relie chaque image à son mot. Certains mots peuvent rester inutilisés.|Un adulto lee las palabras. Señala o une cada imagen con su palabra. Pueden sobrar palabras.
+pictureMatchEmpty|Add picture words to make a matching game.|Füge Bildwörter für ein Zuordnungsspiel hinzu.|Aggiungi parole illustrate per creare un gioco di abbinamento.|Ajoutez des mots illustrés pour créer un jeu d’association.|Añade palabras ilustradas para crear un juego de relacionar.
+matchingLayout|Matching layout|Anordnung der Zuordnung|Disposizione degli abbinamenti|Disposition des associations|Diseño de las parejas
+matchingLines|Pictures beside words|Bilder neben Wörtern|Figure accanto alle parole|Images à côté des mots|Imágenes junto a palabras
+matchingCards|Pictures above word cards|Bilder über Wortkarten|Figure sopra le parole|Images au-dessus des mots|Imágenes encima de palabras
+matchingPictureCount|Number of pictures|Anzahl der Bilder|Numero di figure|Nombre d’images|Número de imágenes
+matchingWordsHint|The first words supply the pictures. All words become choices. Add an extra word for a distractor.|Die ersten Wörter liefern die Bilder. Alle Wörter sind zur Auswahl. Ein zusätzliches Wort kann ablenken.|Le prime parole forniscono le figure. Tutte le parole sono tra le scelte. Aggiungi una parola in più come alternativa.|Les premiers mots fournissent les images. Tous les mots sont proposés. Ajoutez un mot de plus comme autre choix.|Las primeras palabras aportan las imágenes. Todas aparecen como opciones. Añade otra palabra como alternativa.
+pageLayout|Page layout|Seitenlayout|Impaginazione|Mise en page|Diseño de página
+standardLayout|Spacious picture page|Großzügige Bilderseite|Pagina illustrata spaziosa|Page d’images aérée|Página de imágenes espaciosa
+workbookLayout|Compact activity sheet|Kompaktes Übungsblatt|Scheda di attività compatta|Fiche d’activités compacte|Ficha de actividades compacta
+workbookTraceHint|Try with a finger or crayon|Mit Finger oder Wachsmalstift versuchen|Prova con un dito o un pastello|Essaie avec un doigt ou un crayon|Prueba con un dedo o una cera
+letterDrawing|Draw or add colour|Malen oder bunt machen|Disegna o colora|Dessine ou colorie|Dibuja o colorea
 match|Match the words|Wörter zuordnen|Abbina le parole|Associer les mots|Relaciona las palabras
 sentence|Picture sentences|Bildsätze|Frasi illustrate|Phrases en images|Frases con imágenes
 conjugate|Verb practice|Verben üben|Esercita i verbi|Pratiquer les verbes|Practica los verbos

@@ -9,7 +9,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { databasePool, migrate } from '../db/database.mjs';
 import { importBatch, readCatalog } from '../db/catalog.mjs';
 import { requestHandler } from '../db/http.mjs';
-import { makeState, makePage } from '../dist/model.js';
+import { makeState, makePage, makeBlock } from '../dist/model.js';
 import { makeDesignElement } from '../dist/custom-pages.js';
 import { makeToddlerAlphabetBook, bookFromTemplate } from '../dist/book-templates.js';
 import { vocabulary } from '../dist/vocabulary.js';
@@ -170,6 +170,14 @@ test('PostgreSQL integration: migrations, repeatable imports, private workspaces
       const saved=await(await fetch(`${replicaOrigin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json();assert.deepEqual(saved.state,state);assert.equal(saved.state.books[0].isTemplate,true);assert.equal(saved.state.books[1].isTemplate,false);assert.equal(saved.state.books[1].pages.length,29);
       const bad=structuredClone(data);bad.state.books[0].isTemplate='true';
       assert.equal((await fetch(`${origin}/api/workspace`,{method:'PUT',headers:{'Content-Type':'application/json',Origin:origin,Cookie:sessionCookie,'If-Match':'1','X-Workspace-Id':created.workspaceId},body:JSON.stringify(bad)})).status,400);
+      assert.deepEqual((await(await fetch(`${origin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
+    });
+    await t.test('Compact letter pages with picture-word matching persist across replicas and reject invalid settings',async()=>{
+      const state=makeState(),page=state.books[0].pages[0];page.layout='workbook';const matching=makeBlock('picture-match',page);matching.arrangement='cards';matching.pictureCount=1;page.blocks.push(matching);
+      const data={state,activities:{version:1,language:'fr',games:{}}},response=await fetch(`${origin}/api/workspace`,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(data)});assert.equal(response.status,201);
+      const sessionCookie=response.headers.get('set-cookie').split(';')[0],created=await response.json();assert.deepEqual((await(await fetch(`${replicaOrigin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
+      const bad=structuredClone(data);bad.state.books[0].pages[0].blocks.at(-1).pictureCount=100;
+      assert.equal((await fetch(`${origin}/api/workspace`,{method:'PUT',headers:{'Content-Type':'application/json',Origin:origin,Cookie:sessionCookie,'If-Match':String(created.revision),'X-Workspace-Id':created.workspaceId},body:JSON.stringify(bad)})).status,400);
       assert.deepEqual((await(await fetch(`${origin}/api/workspace`,{headers:{Cookie:sessionCookie}})).json()).state,state);
     });
     await t.test('Uploaded cover graphics persist across replicas, and invalid graphics cannot overwrite saved books',async()=>{

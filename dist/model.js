@@ -5,7 +5,7 @@ import { NUMBER_MODES, randomSeed } from './numeracy.js';
 import { MAX_GRAPHICS_CHARS, validateGraphics, validateDesign, makeDesignElement, remapBookGraphics, copyDesignGraphics } from './custom-pages.js';
 
 export const STORAGE_KEY='little-pages-studio-v1';
-export const BLOCK_TYPES=['hero','words','trace','find','draw','text','translate','match','sentence','conjugate','sort','count','numbers'];
+export const BLOCK_TYPES=['hero','words','trace','find','draw','text','picture-match','translate','match','sentence','conjugate','sort','count','numbers'];
 export const themes={
   lavender:{light:'#eee8fa',accent:'#9476c9',soft:'#f6f3fb',ink:'#655084'},
   sage:{light:'#e6eee4',accent:'#83a17e',soft:'#f2f6f0',ink:'#56744f'},
@@ -14,7 +14,7 @@ export const themes={
   butter:{light:'#f8efcf',accent:'#c8ad61',soft:'#fdf9eb',ink:'#98823f'},
 };
 export const uid=()=>globalThis.crypto?.randomUUID?.()||`id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-export const blockKey=type=>({words:'wordCards',hero:'hero',trace:'trace',find:'find',draw:'draw',text:'text',translate:'translate',match:'match',sentence:'sentence',conjugate:'conjugate',sort:'sort',count:'count',numbers:'numberPlay'})[type];
+export const blockKey=type=>({words:'wordCards',hero:'hero',trace:'trace',find:'find',draw:'draw',text:'text','picture-match':'pictureMatch',translate:'translate',match:'match',sentence:'sentence',conjugate:'conjugate',sort:'sort',count:'count',numbers:'numberPlay'})[type];
 export function letterWords(letter,lang){
   const preferred=({en:{A:['apple','ant','airplane','avocado'],B:['bear','banana','butterfly','ball'],C:['cat','car','carrot','cloud']},de:{A:['apple','ant','car','monkey'],B:['bear','banana','ball','flower'],C:['chameleon','computer','clown','cello']},it:{A:['car','orange','duck','tree'],B:['banana','whale','bicycle','cookie'],C:['house','dog','horse','carrot']},fr:{A:['airplane','bee','tree','pineapple'],B:['banana','boat','ball','whale'],C:['cat','dog','carrot','gift']},es:{A:['tree','airplane','bee','avocado'],B:['whale','bicycle','boat','balloon'],C:['car','rabbit','house','horse']}})[lang]?.[letter];
   const ids=preferred?.map(id=>`noun.${id}`).filter(id=>initialLetter(getWord(id)?.translations[lang]||'',lang)===letter)||[];
@@ -27,6 +27,7 @@ export function makeBlock(type,p={letter:'A',language:'en',kind:'letter'}){
   if(type==='words')Object.assign(b,{wordIds:p.kind==='letter'?letterWords(p.letter,p.language):['noun.cat','verb.run','adjective.red','noun.apple'],columns:2,showLabels:true,showTranslations:false});
   if(type==='translate')Object.assign(b,{wordIds:['noun.car'],columns:2});
   if(type==='match')Object.assign(b,{wordIds:['noun.cat','noun.dog','noun.apple','noun.car'],showAnswers:false});
+  if(type==='picture-match'){const wordIds=p.kind==='letter'?letterWords(p.letter,p.language).slice(0,3):['noun.cat','noun.dog','noun.apple'];Object.assign(b,{wordIds,pictureCount:Math.max(1,Math.min(2,wordIds.length)),arrangement:'lines',layoutSeed:randomSeed(),showAnswers:false,showTranslations:false});}
   if(type==='sort')Object.assign(b,{wordIds:['noun.cat','verb.run','adjective.red','noun.apple','verb.eat','adjective.big'],showAnswers:false});
   if(type==='trace')b.case='both';
   if(type==='text')b.text='';
@@ -55,7 +56,7 @@ export function makeState(){const b=makeBook('My first ABC');return {schemaVersi
 export function activeBook(state){return state.books.find(b=>b.id===state.activeBookId)||state.books[0];}
 export function activePage(state){const b=activeBook(state);return b.pages.find(p=>p.id===state.activePageId)||b.pages[0];}
 export function pageTitle(p){return p.title||t(p.language,p.kind==='custom'?(p.designTemplate==='cover'?'coverPage':'customPage'):p.template==='numbers'?'numberPage':p.kind==='letter'?'letterPage':'activityPage',{letter:p.letter});}
-export function sectionTitle(b,p){const key={hero:'heroHeading',words:'wordsHeading',trace:'traceHeading',find:'findHeading',draw:'drawHeading',text:'noteHeading',translate:'translateHeading',match:'matchHeading',sentence:'sentenceHeading',conjugate:'conjugateHeading',sort:'sortHeading',count:'countHeading',numbers:'numberPlay'}[b.type];return b.title||t(p.language,key,{letter:p.letter});}
+export function sectionTitle(b,p){const key={hero:'heroHeading',words:'wordsHeading',trace:'traceHeading',find:'findHeading',draw:'drawHeading',text:'noteHeading','picture-match':'pictureMatch',translate:'translateHeading',match:'matchHeading',sentence:'sentenceHeading',conjugate:'conjugateHeading',sort:'sortHeading',count:'countHeading',numbers:'numberPlay'}[b.type];return b.title||t(p.language,key,{letter:p.letter});}
 export function clonePage(p){const copy=structuredClone(p);copy.id=uid();copy.blocks.forEach(b=>b.id=uid());copy.elements?.forEach(e=>e.id=uid());return copy;}
 export function cloneBook(b,locale='en'){const copy=structuredClone(b);copy.id=uid();copy.title=`${b.title.slice(0,105)} (${t(locale,'copy')})`;copy.pages=b.pages.map(clonePage);remapBookGraphics(copy,uid);return copy;}
 
@@ -81,16 +82,18 @@ export function validateBooks(books,{catalogIds=null}={}){
     for(const p of b.pages){
       unique(p.id);requireValue(['letter','activity','custom'].includes(p.kind)&&validText(p.title,120)&&Object.hasOwn(themes,p.theme)&&alphabet(p.language).includes(p.letter));validateLanguages(p.languages,p.language);
       requireValue((p.imageStyle===undefined||['color','outline'].includes(p.imageStyle))&&(p.template===undefined||['','numbers'].includes(p.template)));
+      requireValue(p.layout===undefined||['standard','workbook'].includes(p.layout));
       requireValue(Array.isArray(p.blocks)&&p.blocks.length<=30);
       if(p.kind==='custom'){validateDesign(p,b,unique);continue;}
       requireValue(p.elements===undefined&&p.background===undefined&&p.designTemplate===undefined);
       for(const s of p.blocks){
         unique(s.id);requireValue(BLOCK_TYPES.includes(s.type)&&validText(s.title,200));
-        if(['words','translate','match','sort','count','numbers'].includes(s.type)){
+        if(['words','translate','match','picture-match','sort','count','numbers'].includes(s.type)){
           requireValue(Array.isArray(s.wordIds)&&s.wordIds.length<=12&&new Set(s.wordIds).size===s.wordIds.length&&s.wordIds.every(id=>typeof id==='string'&&(catalogIds?catalogIds.has(id)||b.customWords.some(word=>word.id===id):getWord(id,b.customWords))));
         }
         if(s.type==='words')requireValue([2,3].includes(s.columns)&&typeof s.showLabels==='boolean'&&typeof s.showTranslations==='boolean');
         if(s.type==='trace')requireValue(['both','upper','lower'].includes(s.case));
+        if(s.type==='picture-match')requireValue(Number.isInteger(s.pictureCount)&&s.pictureCount>=1&&s.pictureCount<=4&&['lines','cards'].includes(s.arrangement)&&typeof s.showTranslations==='boolean'&&typeof s.showAnswers==='boolean');
         if(s.type==='text')requireValue(validText(s.text,1000));
         if(s.type==='sentence')requireValue(sentences.some(scene=>scene.id===s.sentenceId)&&['picture','order'].includes(s.mode));
         if(s.type==='conjugate')requireValue(Object.hasOwn(conjugations,s.verbId));

@@ -210,7 +210,7 @@ const actions={
   'confirm-delete'(){const {targetType,targetId}=modal;commit(()=>{if(targetType==='page'){store.book.pages=store.book.pages.filter(p=>p.id!==targetId);store.state.activePageId=store.book.pages[0].id;}else{store.state.books=store.state.books.filter(b=>b.id!==targetId);store.state.activeBookId=store.state.books[0].id;store.state.activePageId=store.book.pages[0].id;}ui.selected=null;});closeModal();},
   'copy-page'(){if(store.state.books.length<2){toast(tr('noOtherBooks'));return;}openModal('copy-page');},
   theme(el){commit(()=>store.page.theme=el.dataset.theme);},columns(el){const b=currentBlock();if(b?.type==='words')commit(()=>b.columns=Number(el.dataset.columns));},deselect(){ui.selected=null;render();},
-  'shuffle-pictures'(){const b=currentBlock();if(b&&['count','numbers'].includes(b.type))commit(()=>b.layoutSeed=randomSeed());},
+  'shuffle-pictures'(){const b=currentBlock();if(b&&['count','numbers','picture-match'].includes(b.type))commit(()=>b.layoutSeed=randomSeed());},
   'remove-word'(el){const b=currentBlock();if(b?.wordIds&&!['count','numbers'].includes(b.type))commit(()=>b.wordIds.splice(Number(el.dataset.index),1));},
   'fill-letter'(){const b=currentBlock();if(b?.type==='words'){const ids=letterWords(store.page.letter,store.page.language);if(!ids.length){toast(tr('noLetterWords',{letter:store.page.letter}));return;}commit(()=>b.wordIds=ids);}},
   'word-picker'(){ui.pickerFilter=freshFilter(store.page.language);ui.pickerLimit=24;openModal('word-picker');},
@@ -265,8 +265,8 @@ document.addEventListener('change',event=>{
     if(el.id==='ui-language'){store.changeLocale(el.value);render();if(modal)renderModal();return;}
     if(el.id==='activity-language'){activityStore.setLanguage(el.value);ui.daily=null;ui.dailyDraft='';ui.dailyMessage='';render();return;}
     if(el.dataset.filter){if(el.dataset.filter!=='query')readFilter(el);return;}
-    if(el.dataset.property&&!el.matches('textarea,input:not([type]),input[type="text"]')){const b=currentBlock();if(b)commit(()=>b[el.dataset.property]=el.type==='checkbox'?el.checked:el.type==='number'?Math.max(el.min==='0'?0:1,Math.min(10,Math.round(Number(el.value)||0))):el.value);}
-    if(['letter','imageStyle'].includes(el.dataset.pageProperty))commit(()=>store.page[el.dataset.pageProperty]=el.value);
+    if(el.dataset.property&&!el.matches('textarea,input:not([type]),input[type="text"]')){const b=currentBlock();if(b)commit(()=>b[el.dataset.property]=el.type==='checkbox'?el.checked:el.dataset.property==='pictureCount'?Number(el.value):el.type==='number'?Math.max(el.min==='0'?0:1,Math.min(10,Math.round(Number(el.value)||0))):el.value);}
+    if(['letter','imageStyle','layout'].includes(el.dataset.pageProperty))commit(()=>store.page[el.dataset.pageProperty]=el.value);
     if(el.dataset.modalProperty){modal[el.dataset.modalProperty]=el.value;renderModal();}
     if(el.id==='preview-answers'){modal.answers=el.checked;renderModal();}
     if(el.dataset.practiceProperty){const s=ui.practice;s[el.dataset.practiceProperty]=el.dataset.practiceProperty==='maxNumber'?Number(el.value):el.value;if(['natureGroup','natureClue','calendarMode','clockLevel','geoContinent'].includes(el.dataset.practiceProperty))s.index=0;if(s.targetLang===s.lang)s.targetLang=Object.keys(LANGUAGES).find(l=>l!==s.lang);if(s.independent&&el.dataset.practiceProperty==='lang'){activityStore.setLanguage(s.lang);if(!alphabet(s.lang).includes(s.letter))s.letter='A';render();}updateQuestion();renderModal();}

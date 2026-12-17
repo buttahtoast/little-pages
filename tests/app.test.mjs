@@ -26,6 +26,15 @@ function appHarness({width=1440,raw=null,savedValues=null,hash=''}={}){
   return {api:context.api,nodes,events,windowEvents,window,values,downloads,submit:(id,fields)=>events.submit({preventDefault(){},target:{id,fields}})};
 }
 const fake=dataset=>({dataset});
+test('Parents add picture-to-word matching, edit its choices/layout, print answers, undo and reload compact pages',()=>{
+ const h=appHarness();h.api.actions.editor();h.api.actions['add-block'](fake({type:'picture-match'}));const block=h.api.store.page.blocks.at(-1);assert.equal(block.type,'picture-match');
+ const change=(field,value,type='select-one')=>h.events.change({target:{dataset:{property:field},value,type,matches:()=>false}});
+ change('pictureCount','1');change('arrangement','cards');assert.equal(block.pictureCount,1);assert.equal(block.arrangement,'cards');
+ h.events.change({target:{dataset:{pageProperty:'layout'},value:'workbook'}});assert.equal(h.api.store.page.layout,'workbook');
+ h.api.actions['shuffle-pictures']();assert.ok(Number.isInteger(block.layoutSeed));h.api.preparePrint();assert.match(h.nodes.get('#print-root').innerHTML,/picture-match-choices/);assert.match(h.nodes.get('#print-root').innerHTML,/workbook-page/);assert.doesNotMatch(h.nodes.get('#print-root').innerHTML,/picture-match-solution/);
+ h.api.actions['preview']();h.events.change({target:{id:'preview-answers',dataset:{},checked:true}});h.api.preparePrint();assert.match(h.nodes.get('#print-root').innerHTML,/picture-match-solution/);
+ const restored=appHarness({savedValues:h.values,hash:'#editor'});assert.equal(restored.api.store.page.layout,'workbook');assert.equal(restored.api.store.page.blocks.at(-1).pictureCount,1);assert.equal(restored.api.store.page.blocks.at(-1).arrangement,'cards');
+});
 test('Parents add a custom cover, design and layer elements, undo edits, and restore it after reload',()=>{
   const h=appHarness();h.api.actions['add-page']();h.api.actions['page-category'](fake({category:'custom'}));
   assert.match(h.nodes.get('#modal-root').innerHTML,/data-design-template="cover"/);
