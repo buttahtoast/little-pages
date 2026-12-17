@@ -22,7 +22,7 @@ test('Picture matching uses stable concept pairs in every language, with separat
 });
 test('Letter headings contain only the letter pair, including accented initials',()=>{
  const book=makeBook('Letters','es'),page=book.pages[0];page.letter='Ñ';page.blocks=[makeBlock('hero',page)];page.blocks[0].title='A parent heading';
- const html=pageMarkup(page,book);assert.match(html,/<h1 class="hero-letter">Ñ<span>ñ<\/span><\/h1>/);assert.doesNotMatch(html,/hero-eyebrow|hero-spark|hero-star|A parent heading/);assert.equal(page.blocks[0].title,'A parent heading');
+ const html=pageMarkup(page,book);assert.match(html,/<h1 class="hero-letter"><svg[^>]*aria-label="Ññ"/);assert.match(html,/hero-spark[^>]+aria-hidden="true"/);assert.doesNotMatch(html,/hero-eyebrow|A parent heading/);assert.equal(page.blocks[0].title,'A parent heading');
 });
 test('Missing translations and duplicate labels do not promote distractors into picture targets; custom text is escaped',()=>{
  const book=makeBook('Custom'),page=book.pages[0],block=makeBlock('picture-match',page);page.blocks=[block];
@@ -47,12 +47,12 @@ test('Workbook tracing leaves room for independent marks and follows the book pa
   const book=makeBook('Room to learn',language),page=book.pages[0],trace=makeBlock('trace',page);
   page.blocks=[trace];page.layout='workbook';trace.case='both';const before=structuredClone(book);
   const html=pageMarkup(page,book);
-  assert.equal(html.match(/<div class="tracing-line">(.*?)<\/div>/)[1].match(/<span>/g).length,4);
+  assert.equal(html.match(/<div class="tracing-line"[^>]*>(.*?)<\/div>/)[1].match(/<svg /g).length,4);
   assert.match(html,/trace-free-line" role="img" aria-label="[^"]+"/);assert.doesNotMatch(html,/undefined/);
   assert.match(html,/data-paper="a4"/);assert.match(html,/--sheet-height:905\.1428571428571px/);assert.deepEqual(book,before);
   book.paper='letter';assert.match(pageMarkup(page,book),/data-paper="letter"/);assert.match(pageMarkup(page,book),/--sheet-height:828\.2352941176471px/);
   page.layout='standard';const standard=pageMarkup(page,book);assert.doesNotMatch(standard,/trace-free-line/);
-  assert.equal(standard.match(/<div class="tracing-line">(.*?)<\/div>/)[1].match(/<span>/g).length,6);
+  assert.equal(standard.match(/<div class="tracing-line"[^>]*>(.*?)<\/div>/)[1].match(/<svg /g).length,6);
  }
 });
 test('Every reviewed alphabet letter receives tracing, genuine picture-to-word matching and a varied third task on that page',()=>{

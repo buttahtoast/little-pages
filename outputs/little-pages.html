@@ -175,8 +175,13 @@
 }
 
 /* Keep only the letter pair in the page heading; the space belongs to activities. */
-.learning-page .letter-only-hero{height:74px;min-height:0;padding:0;background:transparent}.learning-page .letter-only-hero .hero-letter{font-size:64px;line-height:1.05;margin:0}.learning-page .letter-only-hero .hero-letter span{font-size:58px}
+.learning-page .letter-only-hero{height:74px;min-height:0;padding:0;background:var(--page-light);border:1px solid var(--page-accent)}.learning-page .letter-only-hero .hero-letter{font-size:64px;line-height:1.05;margin:0}.learning-page .letter-only-hero .hero-letter span{font-size:58px}
 @media print{.learning-page .letter-only-hero{height:20mm}.learning-page .letter-only-hero .hero-letter{font-size:18mm}.learning-page .letter-only-hero .hero-letter span{font-size:16mm}.picture-match-solution{font-size:3.5mm}}
+
+.learning-page .letter-only-hero .spark-one{left:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-one{right:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-two{right:21%;bottom:14%;transform:scale(.65)}.learning-page .letter-only-hero .hero-bottom-spark{left:21%;bottom:12%;transform:scale(.65)}
+.learning-page .tracing-line{display:grid;grid-template-columns:repeat(var(--trace-columns,6),minmax(0,1fr));align-items:stretch;padding:0;border-top:1px solid #e7deee;border-bottom:1px solid #e7deee;background:linear-gradient(to bottom,transparent calc(50% - .5px),#e7deee calc(50% - .5px),#e7deee calc(50% + .5px),transparent calc(50% + .5px))}.tracing-line>.tracing-glyph{display:block;width:100%;height:100%;min-width:0}.tracing-glyph text{letter-spacing:0}
+
+.learning-page .letter-only-hero .hero-letter{width:150px;height:100%;display:flex;align-items:center;justify-content:center}.hero-letter>.heading-glyph{width:100%;height:100%;display:block}
 </style>
   <script type="module">const __modules=Object.create(null);
 __modules["data/lexicon.js"]=(()=>{
@@ -1925,6 +1930,47 @@ function pictureMatchingMarkup(block,page,book,{answers=false}={}){
 
 return {pictureMatching,pictureMatchingMarkup};
 })();
+__modules["tracing.js"]=(()=>{
+const traceEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function traceGlyphMarkup(value,{number=false,heading=false}={}){
+ return `<svg class="tracing-glyph${number?' number-trace-shape':''}${heading?' heading-glyph':''}" viewBox="0 0 ${heading?160:110} 115" role="img" aria-label="${traceEscape(value)}"><text x="${heading?80:55}" y="57.5" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="${heading?900:750}" font-size="94" letter-spacing="0" font-kerning="none" fill="${heading?'currentColor':'none'}" stroke="${heading?'none':'#bcb0cc'}" stroke-width="1"${number?' stroke-dasharray="1.4 2.3"':''}>${traceEscape(value)}</text></svg>`;
+}
+
+// Center the visible ink, including accents and descenders, rather than the
+// font's line box. The same viewBox scales with each writing row.
+function tracePlacement(metrics,width=110,height=115,inset=10){
+ const {actualBoundingBoxLeft:left,actualBoundingBoxRight:right,actualBoundingBoxAscent:ascent,actualBoundingBoxDescent:descent}=metrics;
+ if(![left,right,ascent,descent].every(Number.isFinite)||left+right<=0||ascent+descent<=0)return null;
+ const scale=Math.min(1,(width-2*inset)/(left+right),(height-2*inset)/(ascent+descent));
+ return {x:width/2+scale*(left-right)/2,y:height/2+scale*(ascent-descent)/2,scale};
+}
+
+function alignTracing(root){
+ const doc=root?.ownerDocument||root,view=doc?.defaultView;
+ if(!view?.getComputedStyle||!doc.createElement||!root?.querySelectorAll)return;
+ const glyphs=root.querySelectorAll('.tracing-glyph');if(!glyphs.length)return;
+ const context=doc.createElement('canvas').getContext?.('2d');if(!context)return;
+ context.textAlign='left';context.textBaseline='alphabetic';context.fontKerning='none';
+ for(const svg of glyphs){
+  const text=svg.querySelector('text');if(!text)continue;
+  const style=view.getComputedStyle(text);context.font=`${style.fontStyle} ${style.fontWeight} 94px ${style.fontFamily}`;
+  const [, ,width,height]=(svg.getAttribute?.('viewBox')||'0 0 110 115').split(/\s+/).map(Number);
+  const placement=tracePlacement(context.measureText(text.textContent),width,height);if(!placement)continue;
+  text.setAttribute('x','0');text.setAttribute('y','0');text.setAttribute('text-anchor','start');text.setAttribute('dominant-baseline','alphabetic');
+  text.setAttribute('transform',`translate(${placement.x} ${placement.y}) scale(${placement.scale})`);
+ }
+}
+
+function installTracing(root){
+ const update=()=>alignTracing(root);update();
+ root?.fonts?.ready?.then(update,()=>{});root?.fonts?.addEventListener('loadingdone',update);
+ root?.defaultView?.addEventListener('beforeprint',update);
+ return update;
+}
+
+return {traceGlyphMarkup,tracePlacement,alignTracing,installTracing};
+})();
 __modules["custom-design.js"]=(()=>{
 const {DESIGN_FONTS, designHeight, graphicDataValid}=__modules["custom-pages.js"];
 const {esc, icon}=__modules["ui-utils.js"];
@@ -1971,6 +2017,7 @@ const {esc, icon, iconButton, themeStyle}=__modules["ui-utils.js"];
 const {countingCells, hashSeed, numberIds, numberChoices, numberSequence, comparisonNumbers, numberModeKey}=__modules["numeracy.js"];
 const {designHeight}=__modules["custom-pages.js"];
 const {pictureMatchingMarkup}=__modules["picture-matching.js"];
+const {traceGlyphMarkup}=__modules["tracing.js"];
 function translatedWord(word,lang){return label(word,lang)||'—';}
 function languageLabel(lang){return `<span class="language-code">${lang.toUpperCase()}</span>`;}
 function wordCard(word,p,{translations=false,showLabel=true,index=0}={}){
@@ -1984,14 +2031,14 @@ function countingGridMarkup(word,count,seed,{style='color',lang='en',markedCount
   return `<div class="count-grid ${compact?'compact-count-grid':''}" role="group" aria-label="${t(lang,'countGame')}">${countingCells(count,seed).map((item,cell)=>`<span class="count-grid-cell ${item!==null?'occupied':''} ${item!==null&&item<markedCount?'marked-count':''}" data-cell="${cell}" ${item===null?'aria-hidden="true"':`role="img" aria-label="${esc(translatedWord(word,lang))}"`}>${item!==null?art:''}</span>`).join('')}</div>${art.includes('data-outline-fallback')?`<p class="outline-notice">${t(lang,'outlineUnavailable')}</p>`:''}`;
 }
 function blockBody(b,p,book,{answers=false}={}){
-  const lang=p.language,tr=(key,params)=>t(lang,key,params),l=esc(p.letter),low=esc(p.letter.toLocaleLowerCase(lang)),heading=esc(sectionTitle(b,p));
+  const lang=p.language,tr=(key,params)=>t(lang,key,params),heading=esc(sectionTitle(b,p));
   const words=(b.wordIds||[]).map(id=>getWord(id,book.customWords)).filter(Boolean),show=b.showAnswers||answers;
   const activityHeading=name=>`<div class="activity-heading">${icon(name)}<h2>${heading}</h2></div>`;
   switch(b.type){
     case 'picture-match':return pictureMatchingMarkup(b,p,book,{answers});
-    case 'hero':return `<header class="letter-hero letter-only-hero"><h1 class="hero-letter">${l}<span>${low}</span></h1></header>`;
+    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${traceGlyphMarkup(p.letter+p.letter.toLocaleLowerCase(lang),{heading:true})}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
     case 'words':return `<div class="word-section"><div class="section-eyebrow"><span></span>${heading}<span></span></div><div class="word-grid columns-${b.columns}">${words.map((w,i)=>wordCard(w,p,{translations:b.showTranslations,showLabel:b.showLabels,index:i})).join('')||`<p class="empty-word-grid">${tr('noLetterWords',{letter:p.letter})}</p>`}</div></div>`;
-    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?l:b.case==='lower'?low:i%2?low:l);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line">${letters.map(c=>`<span>${c}</span>`).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
+    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line" style="--trace-columns:${amount}">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
     case 'find':return `<div class="find-section">${activityHeading('search')}<p>${tr('findHint',{letter:p.letter})}</p><div class="find-letters">${[p.letter,'B','C',p.letter,'D',p.letter,'M','S',p.letter].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`;
     case 'draw':return `<div class="draw-section">${p.layout==='workbook'?`<div class="activity-heading">${icon('pencil')}<h2>${tr('letterDrawing')}</h2></div>`:activityHeading('pencil')}<div class="drawing-area"><span>${tr('drawHint')} ✧</span></div></div>`;
     case 'text':return `<div class="note-section"><span>✳</span><div><h2>${heading}</h2><p>${esc(b.text||tr('noteDefault'))}</p></div></div>`;
@@ -2021,7 +2068,7 @@ function blockBody(b,p,book,{answers=false}={}){
       const n=b.number,seed=b.layoutSeed??hashSeed(b.id),word=words[0],mode=b.mode;
       const hint={trace:'numberTraceHint',choose:'numberChooseHint',color:'numberColorHint',sequence:'numberSequenceHint',more:'numberMoreHint'}[mode];
       let body='';
-      if(mode==='trace')body=`<div class="number-spotlight"><b>${n}</b><span>${esc(label(getWord(`numeral.${numberIds[n]}`),lang))}</span></div><div class="number-tracing-line">${Array.from({length:4},()=>`<svg viewBox="0 0 110 115" class="number-trace-shape" aria-hidden="true"><text x="55" y="91" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="94" fill="none" stroke="#8b8192" stroke-width="1.1" stroke-dasharray="1.4 2.3">${n}</text></svg>`).join('')}</div>${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}`;
+      if(mode==='trace')body=`<div class="number-spotlight"><b>${n}</b><span>${esc(label(getWord(`numeral.${numberIds[n]}`),lang))}</span></div><div class="number-tracing-line">${Array.from({length:4},()=>traceGlyphMarkup(n,{number:true})).join('')}</div>${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}`;
       if(mode==='choose')body=`${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}<div class="number-options">${numberChoices(n,10,seed).map(choice=>`<span class="${show&&Number(choice)===n?'correct-number':''}">${choice}</span>`).join('')}</div>`;
       if(mode==='color')body=`<div class="number-color-target">${n}</div>${countingGridMarkup(word,Math.min(12,Math.max(6,n+2)),seed,{style:'outline',lang,markedCount:show?n:0})}${show?`<p class="answer-line">${tr('possibleAnswer')}</p>`:''}`;
       if(mode==='sequence')body=`<div class="number-sequence">${numberSequence(n).map(value=>`<span class="${value===null?'missing-number':''}">${value??(show?n:'?')}</span>`).join('')}</div><div class="number-answer-line">${show?n:'______'}</div>`;
@@ -8714,11 +8761,13 @@ const {attachDesignPointers, designKeyboard}=__modules["design-editor.js"];
 const {designPageMarkup, designElementLabel}=__modules["custom-design.js"];
 const {TODDLER_ALPHABET_TEMPLATE, STARTER_BOOK_TEMPLATE, makeToddlerAlphabetBook, bookFromTemplate, randomizeBookWords}=__modules["book-templates.js"];
 const {phraseParts}=__modules["phrases.js"];
+const {installTracing}=__modules["tracing.js"];
 const {clockReading, calendarWords}=__modules["time-learning.js"];
 const {GEO_ACTIVITIES, geographyRegions, normalizeGlobeZoom, GLOBE_ZOOM_MIN, GLOBE_ZOOM_MAX}=__modules["geography.js"];
 const {esc, icon}=__modules["ui-utils.js"];
 const {renderHeader, renderSidebar, renderWorkspace, renderInspector, renderLibrary, renderVocabulary, renderDialog, renderPractice, renderActivities, renderHome, renderDaily, dailyDraftCells, catalogResults, sidebarWords, pickerResults}=__modules["views.js"];
 const $=(selector,root=document)=>root.querySelector(selector);
+const updateTracing=installTracing(document);
 let storage;
 try{storage=window.littlePagesStorage||window.localStorage;}catch{storage=null;}
 const store=new StudioStore(storage);
@@ -8740,7 +8789,7 @@ function renderPaper(){const viewport=$('.paper-viewport');if(!viewport)return;v
   if(store.page.kind==='custom'){
     const thumbnail=$(`.page-filmstrip [data-id="${store.page.id}"] .custom-thumbnail`);if(thumbnail)thumbnail.innerHTML=designPageMarkup(store.page,store.book);
     for(const e of store.page.elements){const label=$(`.design-layers [data-id="${e.id}"] span`);if(label)label.textContent=designElementLabel(e,store.book,store.state.uiLocale);}
-  }requestAnimationFrame(sizePaper);}
+  }updateTracing();requestAnimationFrame(sizePaper);}
 function serverNotice(){return `<span>${tr(storage.status)}</span>${storage.status==='serverConflict'?`<button data-action="download-workspace-copy">${tr('downloadDeviceCopy')}</button><button data-action="use-server-copy" ${ui.serverBackupDownloaded?'':'disabled'}>${tr('useServerCopy')}</button>`:storage.status==='serverOffline'?`<button data-action="retry-server">${tr('retryServer')}</button>`:''}`;}
 function render(){
   if(!store.page.elements?.some(e=>e.id===ui.selectedDesign))ui.selectedDesign=null;
@@ -8753,7 +8802,7 @@ function render(){
   const body=ui.view==='home'?renderHome(store,ui):ui.view==='books'?renderLibrary(store):ui.view==='vocabulary'?renderVocabulary(store,ui):ui.view==='activities'?renderActivities(store,ui):ui.view==='daily'?renderDaily(store,ui):`<div class="editor-layout">${renderSidebar(store,ui)}${renderWorkspace(store,ui)}${renderInspector(store,ui)}</div>`;
   $('#app').innerHTML=renderHeader(store,ui)+(storage?.status?`<div id="server-storage-status" class="save-alert server-storage-note" data-state="${storage.status}" role="status">${serverNotice()}</div>`:'')+(store.error&&store.error!=='serverConflict'?`<div class="save-alert" role="status"><span>${tr(store.error)}</span><button data-action="${store.recoveryRaw!==null?'recovery':'backup'}">${tr(store.recoveryRaw!==null?'recoverData':'backup')}</button></div>`:'')+body;
   if(position&&$('.canvas-stage')){$('.canvas-stage').scrollTop=position.top;$('.canvas-stage').scrollLeft=position.left;}
-  requestAnimationFrame(sizePaper);
+  updateTracing();requestAnimationFrame(sizePaper);
 }
 function commit(fn,{repaint=true,recordHistory=true}={}){store.commit(fn,{recordHistory});if(repaint)render();if(store.error)toast(tr(store.error));}
 function closeModal(){modal=null;$('#modal-root').innerHTML='';$('#app').inert=false;document.body.classList.remove('has-modal');if(lastFocused?.isConnected)lastFocused.focus();else $('.main-nav .active')?.focus();}
@@ -8762,6 +8811,7 @@ function renderModal(focus=true){
   const body=modal.kind==='practice'?renderPractice(practiceContext(),ui.practice,ui.question):renderDialog(store,ui,modal);
   const title=modal.kind==='practice'?tr('play'):modal.kind==='preview'?tr('preview'):['word-detail','phrase-part'].includes(modal.kind)?tr('vocabulary'):tr('editor');
   $('#modal-root').innerHTML=`<div class="modal-backdrop" data-action="backdrop-close"><section class="modal ${modal.kind==='preview'?'modal-preview':modal.kind==='practice'?'modal-practice':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><button class="icon-button modal-close" data-action="close-modal" aria-label="${tr('close')}">${icon('close')}</button>${body}</section></div>`;
+  updateTracing();
   if(focus)requestAnimationFrame(()=>((typeof focus==='string'?$(focus):null)||$('#modal-root [autofocus]')||$('#modal-root .practice-feedback .button')||(modal?.kind==='practice'&&ui.question?.type==='sentence'?$('#modal-root [data-action="check-sentence"]:not(:disabled)')||$('#modal-root .practice-tiles button:not(:disabled)'):null)||$('#modal-root .modal-close'))?.focus());
 }
 function openModal(kind,options={}){lastFocused=document.activeElement;modal={kind,...options};document.body.classList.add('has-modal');renderModal();}
@@ -8817,7 +8867,7 @@ function submitDaily(){
 }
 function download(data,name,type='application/json'){const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function backup(){download(JSON.stringify(exportBackup(store.book),null,2),`${store.book.title.normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()||'little-pages'}.json`);toast(tr('downloaded'));}
-function preparePrint(){const root=$('#print-root');if(['home','activities','daily'].includes(ui.view)){root.innerHTML='';document.body.classList.add('printing-activity');return;}const book=store.book,answers=modal?.kind==='preview'&&modal.answers;root.dataset.paper=book.paper;root.innerHTML=`<style>@page{size:${book.paper==='letter'?'letter':'A4'};margin:0}</style>${book.pages.map((p,index)=>pageMarkup(p,book,{index,answers})).join('')}`;document.title=`${book.title} — Little Pages`;}
+function preparePrint(){const root=$('#print-root');if(['home','activities','daily'].includes(ui.view)){root.innerHTML='';document.body.classList.add('printing-activity');return;}const book=store.book,answers=modal?.kind==='preview'&&modal.answers;root.dataset.paper=book.paper;root.innerHTML=`<style>@page{size:${book.paper==='letter'?'letter':'A4'};margin:0}</style>${book.pages.map((p,index)=>pageMarkup(p,book,{index,answers})).join('')}`;updateTracing();document.title=`${book.title} — Little Pages`;}
 async function speakWord(id,lang){
   const word=getWord(id,store.book.customWords),text=label(word,lang);if(!text){toast(tr('missingTranslation'));return;}
   return speakText(text,lang);

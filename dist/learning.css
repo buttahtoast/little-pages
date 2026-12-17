@@ -152,5 +152,10 @@
 }
 
 /* Keep only the letter pair in the page heading; the space belongs to activities. */
-.learning-page .letter-only-hero{height:74px;min-height:0;padding:0;background:transparent}.learning-page .letter-only-hero .hero-letter{font-size:64px;line-height:1.05;margin:0}.learning-page .letter-only-hero .hero-letter span{font-size:58px}
+.learning-page .letter-only-hero{height:74px;min-height:0;padding:0;background:var(--page-light);border:1px solid var(--page-accent)}.learning-page .letter-only-hero .hero-letter{font-size:64px;line-height:1.05;margin:0}.learning-page .letter-only-hero .hero-letter span{font-size:58px}
 @media print{.learning-page .letter-only-hero{height:20mm}.learning-page .letter-only-hero .hero-letter{font-size:18mm}.learning-page .letter-only-hero .hero-letter span{font-size:16mm}.picture-match-solution{font-size:3.5mm}}
+
+.learning-page .letter-only-hero .spark-one{left:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-one{right:10%;top:50%;transform:translateY(-50%) scale(.65)}.learning-page .letter-only-hero .star-two{right:21%;bottom:14%;transform:scale(.65)}.learning-page .letter-only-hero .hero-bottom-spark{left:21%;bottom:12%;transform:scale(.65)}
+.learning-page .tracing-line{display:grid;grid-template-columns:repeat(var(--trace-columns,6),minmax(0,1fr));align-items:stretch;padding:0;border-top:1px solid #e7deee;border-bottom:1px solid #e7deee;background:linear-gradient(to bottom,transparent calc(50% - .5px),#e7deee calc(50% - .5px),#e7deee calc(50% + .5px),transparent calc(50% + .5px))}.tracing-line>.tracing-glyph{display:block;width:100%;height:100%;min-width:0}.tracing-glyph text{letter-spacing:0}
+
+.learning-page .letter-only-hero .hero-letter{width:150px;height:100%;display:flex;align-items:center;justify-content:center}.hero-letter>.heading-glyph{width:100%;height:100%;display:block}

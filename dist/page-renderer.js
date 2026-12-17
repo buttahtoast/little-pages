@@ -6,6 +6,7 @@ import { esc, icon, iconButton, themeStyle } from './ui-utils.js';
 import { countingCells, hashSeed, numberIds, numberChoices, numberSequence, comparisonNumbers, numberModeKey } from './numeracy.js';
 import { designHeight } from './custom-pages.js';
 import { pictureMatchingMarkup } from './picture-matching.js';
+import { traceGlyphMarkup } from './tracing.js';
 
 export function translatedWord(word,lang){return label(word,lang)||'—';}
 function languageLabel(lang){return `<span class="language-code">${lang.toUpperCase()}</span>`;}
@@ -20,14 +21,14 @@ export function countingGridMarkup(word,count,seed,{style='color',lang='en',mark
   return `<div class="count-grid ${compact?'compact-count-grid':''}" role="group" aria-label="${t(lang,'countGame')}">${countingCells(count,seed).map((item,cell)=>`<span class="count-grid-cell ${item!==null?'occupied':''} ${item!==null&&item<markedCount?'marked-count':''}" data-cell="${cell}" ${item===null?'aria-hidden="true"':`role="img" aria-label="${esc(translatedWord(word,lang))}"`}>${item!==null?art:''}</span>`).join('')}</div>${art.includes('data-outline-fallback')?`<p class="outline-notice">${t(lang,'outlineUnavailable')}</p>`:''}`;
 }
 export function blockBody(b,p,book,{answers=false}={}){
-  const lang=p.language,tr=(key,params)=>t(lang,key,params),l=esc(p.letter),low=esc(p.letter.toLocaleLowerCase(lang)),heading=esc(sectionTitle(b,p));
+  const lang=p.language,tr=(key,params)=>t(lang,key,params),heading=esc(sectionTitle(b,p));
   const words=(b.wordIds||[]).map(id=>getWord(id,book.customWords)).filter(Boolean),show=b.showAnswers||answers;
   const activityHeading=name=>`<div class="activity-heading">${icon(name)}<h2>${heading}</h2></div>`;
   switch(b.type){
     case 'picture-match':return pictureMatchingMarkup(b,p,book,{answers});
-    case 'hero':return `<header class="letter-hero letter-only-hero"><h1 class="hero-letter">${l}<span>${low}</span></h1></header>`;
+    case 'hero':return `<header class="letter-hero letter-only-hero"><span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-star star-one" aria-hidden="true">✧</span><span class="hero-star star-two" aria-hidden="true">✦</span><span class="hero-loop" aria-hidden="true"></span><h1 class="hero-letter">${traceGlyphMarkup(p.letter+p.letter.toLocaleLowerCase(lang),{heading:true})}</h1><span class="hero-bottom-spark" aria-hidden="true">✧</span></header>`;
     case 'words':return `<div class="word-section"><div class="section-eyebrow"><span></span>${heading}<span></span></div><div class="word-grid columns-${b.columns}">${words.map((w,i)=>wordCard(w,p,{translations:b.showTranslations,showLabel:b.showLabels,index:i})).join('')||`<p class="empty-word-grid">${tr('noLetterWords',{letter:p.letter})}</p>`}</div></div>`;
-    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?l:b.case==='lower'?low:i%2?low:l);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line">${letters.map(c=>`<span>${c}</span>`).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
+    case 'trace':{const amount=p.layout==='workbook'?4:6,letters=Array.from({length:amount},(_,i)=>b.case==='upper'?p.letter:b.case==='lower'?p.letter.toLocaleLowerCase(lang):i%2?p.letter.toLocaleLowerCase(lang):p.letter);return `<div class="trace-section"><div class="activity-heading">${icon('pencil')}<h2>${heading}</h2><span>${tr(p.layout==='workbook'?'workbookTraceHint':'traceHint')}</span></div><div class="tracing-line" style="--trace-columns:${amount}">${letters.map(c=>traceGlyphMarkup(c)).join('')}</div>${p.layout==='workbook'?`<div class="trace-free-line" role="img" aria-label="${tr('traceFreeSpace')}"></div>`:''}</div>`;}
     case 'find':return `<div class="find-section">${activityHeading('search')}<p>${tr('findHint',{letter:p.letter})}</p><div class="find-letters">${[p.letter,'B','C',p.letter,'D',p.letter,'M','S',p.letter].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`;
     case 'draw':return `<div class="draw-section">${p.layout==='workbook'?`<div class="activity-heading">${icon('pencil')}<h2>${tr('letterDrawing')}</h2></div>`:activityHeading('pencil')}<div class="drawing-area"><span>${tr('drawHint')} ✧</span></div></div>`;
     case 'text':return `<div class="note-section"><span>✳</span><div><h2>${heading}</h2><p>${esc(b.text||tr('noteDefault'))}</p></div></div>`;
@@ -57,7 +58,7 @@ export function blockBody(b,p,book,{answers=false}={}){
       const n=b.number,seed=b.layoutSeed??hashSeed(b.id),word=words[0],mode=b.mode;
       const hint={trace:'numberTraceHint',choose:'numberChooseHint',color:'numberColorHint',sequence:'numberSequenceHint',more:'numberMoreHint'}[mode];
       let body='';
-      if(mode==='trace')body=`<div class="number-spotlight"><b>${n}</b><span>${esc(label(getWord(`numeral.${numberIds[n]}`),lang))}</span></div><div class="number-tracing-line">${Array.from({length:4},()=>`<svg viewBox="0 0 110 115" class="number-trace-shape" aria-hidden="true"><text x="55" y="91" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="94" fill="none" stroke="#8b8192" stroke-width="1.1" stroke-dasharray="1.4 2.3">${n}</text></svg>`).join('')}</div>${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}`;
+      if(mode==='trace')body=`<div class="number-spotlight"><b>${n}</b><span>${esc(label(getWord(`numeral.${numberIds[n]}`),lang))}</span></div><div class="number-tracing-line">${Array.from({length:4},()=>traceGlyphMarkup(n,{number:true})).join('')}</div>${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}`;
       if(mode==='choose')body=`${countingGridMarkup(word,n,seed,{style:p.imageStyle,lang})}<div class="number-options">${numberChoices(n,10,seed).map(choice=>`<span class="${show&&Number(choice)===n?'correct-number':''}">${choice}</span>`).join('')}</div>`;
       if(mode==='color')body=`<div class="number-color-target">${n}</div>${countingGridMarkup(word,Math.min(12,Math.max(6,n+2)),seed,{style:'outline',lang,markedCount:show?n:0})}${show?`<p class="answer-line">${tr('possibleAnswer')}</p>`:''}`;
       if(mode==='sequence')body=`<div class="number-sequence">${numberSequence(n).map(value=>`<span class="${value===null?'missing-number':''}">${value??(show?n:'?')}</span>`).join('')}</div><div class="number-answer-line">${show?n:'______'}</div>`;

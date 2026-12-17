@@ -10,12 +10,14 @@ import { attachDesignPointers, designKeyboard } from './design-editor.js';
 import { designPageMarkup, designElementLabel } from './custom-design.js';
 import { TODDLER_ALPHABET_TEMPLATE, STARTER_BOOK_TEMPLATE, makeToddlerAlphabetBook, bookFromTemplate, randomizeBookWords } from './book-templates.js';
 import { phraseParts } from './phrases.js';
+import { installTracing } from './tracing.js';
 import { clockReading, calendarWords } from './time-learning.js';
 import { GEO_ACTIVITIES, geographyRegions, normalizeGlobeZoom, GLOBE_ZOOM_MIN, GLOBE_ZOOM_MAX } from './geography.js';
 import { esc, icon } from './ui-utils.js';
 import { renderHeader, renderSidebar, renderWorkspace, renderInspector, renderLibrary, renderVocabulary, renderDialog, renderPractice, renderActivities, renderHome, renderDaily, dailyDraftCells, catalogResults, sidebarWords, pickerResults } from './views.js';
 
 const $=(selector,root=document)=>root.querySelector(selector);
+const updateTracing=installTracing(document);
 let storage;
 try{storage=window.littlePagesStorage||window.localStorage;}catch{storage=null;}
 const store=new StudioStore(storage);
@@ -37,7 +39,7 @@ function renderPaper(){const viewport=$('.paper-viewport');if(!viewport)return;v
   if(store.page.kind==='custom'){
     const thumbnail=$(`.page-filmstrip [data-id="${store.page.id}"] .custom-thumbnail`);if(thumbnail)thumbnail.innerHTML=designPageMarkup(store.page,store.book);
     for(const e of store.page.elements){const label=$(`.design-layers [data-id="${e.id}"] span`);if(label)label.textContent=designElementLabel(e,store.book,store.state.uiLocale);}
-  }requestAnimationFrame(sizePaper);}
+  }updateTracing();requestAnimationFrame(sizePaper);}
 function serverNotice(){return `<span>${tr(storage.status)}</span>${storage.status==='serverConflict'?`<button data-action="download-workspace-copy">${tr('downloadDeviceCopy')}</button><button data-action="use-server-copy" ${ui.serverBackupDownloaded?'':'disabled'}>${tr('useServerCopy')}</button>`:storage.status==='serverOffline'?`<button data-action="retry-server">${tr('retryServer')}</button>`:''}`;}
 function render(){
   if(!store.page.elements?.some(e=>e.id===ui.selectedDesign))ui.selectedDesign=null;
@@ -50,7 +52,7 @@ function render(){
   const body=ui.view==='home'?renderHome(store,ui):ui.view==='books'?renderLibrary(store):ui.view==='vocabulary'?renderVocabulary(store,ui):ui.view==='activities'?renderActivities(store,ui):ui.view==='daily'?renderDaily(store,ui):`<div class="editor-layout">${renderSidebar(store,ui)}${renderWorkspace(store,ui)}${renderInspector(store,ui)}</div>`;
   $('#app').innerHTML=renderHeader(store,ui)+(storage?.status?`<div id="server-storage-status" class="save-alert server-storage-note" data-state="${storage.status}" role="status">${serverNotice()}</div>`:'')+(store.error&&store.error!=='serverConflict'?`<div class="save-alert" role="status"><span>${tr(store.error)}</span><button data-action="${store.recoveryRaw!==null?'recovery':'backup'}">${tr(store.recoveryRaw!==null?'recoverData':'backup')}</button></div>`:'')+body;
   if(position&&$('.canvas-stage')){$('.canvas-stage').scrollTop=position.top;$('.canvas-stage').scrollLeft=position.left;}
-  requestAnimationFrame(sizePaper);
+  updateTracing();requestAnimationFrame(sizePaper);
 }
 function commit(fn,{repaint=true,recordHistory=true}={}){store.commit(fn,{recordHistory});if(repaint)render();if(store.error)toast(tr(store.error));}
 function closeModal(){modal=null;$('#modal-root').innerHTML='';$('#app').inert=false;document.body.classList.remove('has-modal');if(lastFocused?.isConnected)lastFocused.focus();else $('.main-nav .active')?.focus();}
@@ -59,6 +61,7 @@ function renderModal(focus=true){
   const body=modal.kind==='practice'?renderPractice(practiceContext(),ui.practice,ui.question):renderDialog(store,ui,modal);
   const title=modal.kind==='practice'?tr('play'):modal.kind==='preview'?tr('preview'):['word-detail','phrase-part'].includes(modal.kind)?tr('vocabulary'):tr('editor');
   $('#modal-root').innerHTML=`<div class="modal-backdrop" data-action="backdrop-close"><section class="modal ${modal.kind==='preview'?'modal-preview':modal.kind==='practice'?'modal-practice':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><button class="icon-button modal-close" data-action="close-modal" aria-label="${tr('close')}">${icon('close')}</button>${body}</section></div>`;
+  updateTracing();
   if(focus)requestAnimationFrame(()=>((typeof focus==='string'?$(focus):null)||$('#modal-root [autofocus]')||$('#modal-root .practice-feedback .button')||(modal?.kind==='practice'&&ui.question?.type==='sentence'?$('#modal-root [data-action="check-sentence"]:not(:disabled)')||$('#modal-root .practice-tiles button:not(:disabled)'):null)||$('#modal-root .modal-close'))?.focus());
 }
 function openModal(kind,options={}){lastFocused=document.activeElement;modal={kind,...options};document.body.classList.add('has-modal');renderModal();}
@@ -114,7 +117,7 @@ function submitDaily(){
 }
 function download(data,name,type='application/json'){const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function backup(){download(JSON.stringify(exportBackup(store.book),null,2),`${store.book.title.normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()||'little-pages'}.json`);toast(tr('downloaded'));}
-function preparePrint(){const root=$('#print-root');if(['home','activities','daily'].includes(ui.view)){root.innerHTML='';document.body.classList.add('printing-activity');return;}const book=store.book,answers=modal?.kind==='preview'&&modal.answers;root.dataset.paper=book.paper;root.innerHTML=`<style>@page{size:${book.paper==='letter'?'letter':'A4'};margin:0}</style>${book.pages.map((p,index)=>pageMarkup(p,book,{index,answers})).join('')}`;document.title=`${book.title} — Little Pages`;}
+function preparePrint(){const root=$('#print-root');if(['home','activities','daily'].includes(ui.view)){root.innerHTML='';document.body.classList.add('printing-activity');return;}const book=store.book,answers=modal?.kind==='preview'&&modal.answers;root.dataset.paper=book.paper;root.innerHTML=`<style>@page{size:${book.paper==='letter'?'letter':'A4'};margin:0}</style>${book.pages.map((p,index)=>pageMarkup(p,book,{index,answers})).join('')}`;updateTracing();document.title=`${book.title} — Little Pages`;}
 async function speakWord(id,lang){
   const word=getWord(id,store.book.customWords),text=label(word,lang);if(!text){toast(tr('missingTranslation'));return;}
   return speakText(text,lang);
