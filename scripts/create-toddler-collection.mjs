@@ -7,6 +7,7 @@ import {pageMarkup} from '../dist/page-renderer.js';
 import {esc} from '../dist/ui-utils.js';
 import {playPlans,playPage,variedLetter,interleave} from './toddler-play.mjs';
 import {reviseLetterBook} from './letter-revision.mjs';
+import {reviseCountingBook} from './counting-revision.mjs';
 
 // Authored parent prompts, separate from concept identities and word translations.
 // These books are shared picture play; no reading or writing is required.
@@ -62,11 +63,16 @@ let books=[...languages.map(singleBook),mixedBook()];
 const argument=name=>{const index=process.argv.indexOf(name);return index<0?null:process.argv[index+1];};
 const snapshotPath=argument('--revise-from');
 const renderPath=argument('--render-existing');
-assert.ok(!(snapshotPath&&renderPath),'Choose revision or rendering, not both');
+const countingPath=argument('--revise-counting-from');
+assert.ok([snapshotPath,renderPath,countingPath].filter(Boolean).length<=1,'Choose one revision or rendering mode');
 if(renderPath){
  const existing=importBackup(JSON.parse(await readFile(renderPath,'utf8')));
  assert.equal(existing.length,books.length);for(const book of books)assert.equal(existing.filter(b=>b.title===book.title).length,1);
  books=books.map(book=>existing.find(b=>b.title===book.title));
+}else if(countingPath){
+ const snapshot=JSON.parse(await readFile(countingPath,'utf8'));
+ const baseline=JSON.parse(await readFile(argument('--baseline'),'utf8')).books;
+ books=books.map(next=>{const current=snapshot.books.find(b=>b.title===next.title),before=baseline.find(b=>b.title===next.title);assert.ok(current&&before);return reviseCountingBook(current,before,next);});
 }else if(snapshotPath){
  const snapshot=JSON.parse(await readFile(snapshotPath,'utf8'));
  const baseline=JSON.parse(await readFile(argument('--baseline')||new URL('../outputs/toddler-age-two-varied/collection.json',import.meta.url),'utf8')).books;
@@ -86,11 +92,11 @@ for(const [index,book] of books.entries()){
  assert.deepEqual(letterPages.map(p=>p.letter),index<5?alphabet(book.language):[...alphabet('es'),'Ä','Ö','Ü']);
  assert.ok(new Set(letterPages.map(p=>p.blocks.map(b=>b.type).join(':'))).size>=3,'Letter layouts should vary');
  let run=0;for(const page of book.pages.slice(2)){run=page.kind==='letter'?run+1:0;assert.ok(run<=3,'Play pages should be spread through the alphabet');}
- const counts=activityPlans[key].filter(a=>a.count!==null).map(a=>a.count);for(const n of [1,2,3])assert.ok(counts.includes(n));
+ const counts=activityPlans[key].filter(a=>a.count!==null).map(a=>a.count);assert.ok(new Set(counts).size>=5);assert.ok(Math.max(...counts)>=8);
  assert.ok(new Set(activityPlans[key].map(a=>a.kind)).size>=7,'Each book should offer varied ways to play');
  for(const page of book.pages)for(const block of page.blocks){
-  if(block.type==='count')assert.ok(block.count>=1&&block.count<=3&&block.showAnswers);
-  if(block.type==='numbers')assert.ok(block.mode==='more'&&block.number===1&&!block.showAnswers);
+  if(block.type==='count')assert.ok(block.count>=1&&block.count<=10);
+  if(block.type==='numbers')assert.ok(block.mode==='more'&&block.number>=1&&block.number<=10);
   for(const id of block.wordIds||[]){const word=getWord(id);assert.ok(wordArt(word));for(const lang of languages)assert.ok(label(word,lang));if(page.kind==='letter'&&page.blocks.indexOf(block)<4&&(block.type!=='picture-match'||block.wordIds.indexOf(id)<block.pictureCount))assert.equal(initialLetter(label(word,page.language),page.language),page.letter);}
  }
 }

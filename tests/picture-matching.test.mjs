@@ -15,9 +15,14 @@ test('Picture matching uses stable concept pairs in every language, with separat
   const pairs=pictureMatching(block,page,book);assert.deepEqual(pairs.pictures.map(w=>w.id),block.wordIds.slice(0,2));assert.deepEqual(new Set(pairs.choices.map(w=>w.id)),new Set(block.wordIds));
   assert.deepEqual(pictureMatching(block,page,structuredClone(book)),pairs);
   const html=pictureMatchingMarkup(block,page,book);assert.ok(html.includes(label(getWord('noun.apple'),language)));assert.doesNotMatch(html,/picture-match-solution|answer-line|undefined/);
-  assert.match(pictureMatchingMarkup(block,page,book,{answers:true}),/1 → [ABC]/);
+  assert.doesNotMatch(html,/match-endpoint|<i>|<li>|<b>\d+<\/b>/);
+  const answerHtml=pictureMatchingMarkup(block,page,book,{answers:true});assert.match(answerHtml,/picture-match-solution/);for(const picture of pairs.pictures)assert.ok(answerHtml.includes(`>${label(picture,language)}</small>`));
   block.arrangement='cards';assert.match(pageMarkup(page,book),/match-cards/);assert.match(pageMarkup(page,book),/workbook-page/);
  }
+});
+test('Letter headings contain only the letter pair, including accented initials',()=>{
+ const book=makeBook('Letters','es'),page=book.pages[0];page.letter='Ñ';page.blocks=[makeBlock('hero',page)];page.blocks[0].title='A parent heading';
+ const html=pageMarkup(page,book);assert.match(html,/<h1 class="hero-letter">Ñ<span>ñ<\/span><\/h1>/);assert.doesNotMatch(html,/hero-eyebrow|hero-spark|hero-star|A parent heading/);assert.equal(page.blocks[0].title,'A parent heading');
 });
 test('Missing translations and duplicate labels do not promote distractors into picture targets; custom text is escaped',()=>{
  const book=makeBook('Custom'),page=book.pages[0],block=makeBlock('picture-match',page);page.blocks=[block];

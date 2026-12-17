@@ -3,8 +3,8 @@ import {getWord,label,wordArt} from '../dist/vocabulary.js';
 import {hashSeed} from '../dist/numeracy.js';
 
 const languages=['en','de','it','fr','es'];
-// Authored instructions for shared play. Counts stay within 1–3; comparisons
-// use the existing one-versus-three layout. Concept IDs remain untranslated.
+// Authored shared-play tasks use varied counts from 3–10 and larger comparisons.
+// Concept IDs remain untranslated; parents can stop at any point.
 const rows=`
 tap|Touch and count|Berühren und zählen|Tocca e conta|Toucher et compter|Toca y cuenta
 tapPrompt|Touch each picture once while I count aloud. You can point or listen; we can stop whenever you like.|Berühre jedes Bild einmal, während ich laut zähle. Du kannst zeigen oder zuhören. Wir hören auf, wenn du möchtest.|Tocca ogni figura una volta mentre conto ad alta voce. Puoi indicare o ascoltare; ci fermiamo quando vuoi.|Touche chaque image une fois pendant que je compte à voix haute. Tu peux montrer ou écouter ; on s’arrête quand tu veux.|Toca cada imagen una vez mientras cuento en voz alta. Puedes señalar o escuchar; paramos cuando quieras.
@@ -18,8 +18,8 @@ peek|Hide, reveal, count|Verstecken, entdecken, zählen|Nascondi, scopri, conta|
 peekPrompt|Cover one picture with your hand. Lift your hand to find it again. Touch and count the pictures together.|Verstecke ein Bild unter deiner Hand. Hebe die Hand und entdecke es wieder. Berührt und zählt die Bilder zusammen.|Copri una figura con la mano. Alza la mano per ritrovarla. Tocchiamo e contiamo insieme le figure.|Cache une image avec ta main. Soulève la main pour la retrouver. Touchons et comptons les images ensemble.|Tapa una imagen con la mano. Levántala para encontrarla otra vez. Tocamos y contamos las imágenes juntos.
 colour|Count and add colour|Zählen und bunt machen|Conta e colora|Compter et colorier|Cuenta y colorea
 colourPrompt|Count the pictures with me, touching each one. Add a little colour if you like; every mark is welcome.|Zähle mit mir und berühre jedes Bild. Wenn du magst, mach die Bilder bunt. Jeder Strich ist willkommen.|Conta con me toccando ogni figura. Aggiungi un po’ di colore se vuoi: ogni segno va bene.|Compte avec moi en touchant chaque image. Ajoute de la couleur si tu veux : tous les traits sont les bienvenus.|Cuenta conmigo tocando cada imagen. Añade un poco de color si quieres; todos los trazos son bienvenidos.
-more|One or more?|Eins oder viele?|Uno o tanti?|Un ou plusieurs ?|¿Uno o varios?
-morePrompt|Look at the two groups. Point to the group with more pictures. I can count or say “one” and “more”. Pointing is enough; an adult can circle the group.|Schau dir beide Gruppen an. Zeige auf die Gruppe mit mehr Bildern. Ich kann zählen oder „eins“ und „mehr“ sagen. Zeigen genügt; ein Erwachsener kann die Gruppe einkreisen.|Guarda i due gruppi. Indica quello con più figure. Posso contare o dire «uno» e «di più». Basta indicare; un adulto può cerchiare il gruppo.|Regarde les deux groupes. Montre celui qui a le plus d’images. Je peux compter ou dire « un » et « plus ». Montrer suffit ; un adulte peut entourer le groupe.|Mira los dos grupos. Señala el que tiene más imágenes. Puedo contar o decir «uno» y «más». Basta con señalar; un adulto puede rodear el grupo.
+more|Which group has more?|Welche Gruppe hat mehr?|Quale gruppo ne ha di più?|Quel groupe en a le plus ?|¿Qué grupo tiene más?
+morePrompt|Look at both groups. Touch and count the pictures together. Which group has more? Point to it or let an adult circle it.|Schaut beide Gruppen an. Berührt und zählt die Bilder gemeinsam. Welche Gruppe hat mehr? Zeige darauf oder lass einen Erwachsenen die Gruppe einkreisen.|Guardate i due gruppi. Toccate e contate insieme le figure. Quale gruppo ne ha di più? Indicalo oppure un adulto può cerchiarlo.|Regardez les deux groupes. Touchez et comptez les images ensemble. Quel groupe en a le plus ? Montre-le ou laisse un adulte l’entourer.|Mirad los dos grupos. Tocad y contad las imágenes juntos. ¿Qué grupo tiene más? Señálalo o deja que un adulto lo rodee.
 same|Find the same picture|Finde das gleiche Bild|Trova la stessa figura|Trouve la même image|Encuentra la misma imagen
 samePrompt|Look at the first picture, then point to the same one below. Name it together. Swap roles and let your child show you.|Schau zuerst das obere Bild an. Zeige dann unten auf das gleiche Bild. Sagt das Wort zusammen. Tauscht die Rollen: Dein Kind darf dir etwas zeigen.|Guarda la prima figura, poi indica quella uguale qui sotto. Dite il nome insieme. Scambiatevi i ruoli e lascia che il bambino mostri a te.|Regarde la première image, puis montre la même en dessous. Dites son nom ensemble. Échangez les rôles : ton enfant peut te montrer à son tour.|Mira la primera imagen y señala la que es igual aquí abajo. Decid su nombre juntos. Cambiad los papeles y deja que tu peque te muestre una imagen.
 look|Look here|Schau hier|Guarda qui|Regarde ici|Mira aquí
@@ -40,12 +40,12 @@ letterNearPrompt|Choose a picture. Can we find something like it nearby, or pret
 export const playText=Object.fromEntries(rows.trim().split('\n').map(row=>{const [key,...values]=row.split('|');if(values.length!==5)throw new Error('Incomplete toddler prompt: '+key);return [key,Object.fromEntries(languages.map((lang,i)=>[lang,values[i]]))];}));
 
 export const playPlans={
- en:[['tap',1,'cow'],['choose','cow','pig','horse','sheep'],['give',2,'ball'],['same','cat','dog'],['clap',3,'duck'],['more',1,'bear'],['move','rabbit','duck'],['colour',2,'car'],['peek',3,'pig'],['choose','hand','foot'],['pair',2,'cup'],['draw']],
- de:[['tap',1,'hedgehog'],['choose','squirrel','fox'],['give',2,'leaf'],['peek',3,'acorn'],['same','bird','butterfly'],['more',1,'rabbit'],['colour',2,'flower'],['move','deer','rabbit'],['clap',3,'bird'],['choose','ear','nose'],['pair',2,'leaf'],['give',1,'flower'],['tap',2,'squirrel'],['draw']],
- it:[['give',1,'apple'],['choose','pear','banana','strawberry','orange'],['tap',2,'lemon'],['same','carrot','tomato'],['pair',3,'cup'],['colour',2,'pear'],['more',1,'orange'],['clap',2,'banana'],['peek',3,'strawberry'],['move','cat','dog'],['give',2,'carrot'],['choose','bread','milk'],['draw']],
- fr:[['tap',1,'snail'],['choose','bee','butterfly','ladybug'],['colour',2,'flower'],['same','frog','fish'],['give',2,'duck'],['peek',3,'bee'],['more',1,'butterfly'],['move','frog','snail'],['clap',3,'frog'],['choose','tree','flower'],['pair',2,'leaf'],['tap',1,'ladybug'],['give',3,'fish'],['same','duck','snail'],['draw']],
- es:[['tap',1,'whale'],['choose','dolphin','turtle','crab','fish'],['clap',2,'boat'],['give',3,'fish'],['same','crab','octopus'],['more',1,'turtle'],['peek',2,'dolphin'],['colour',3,'octopus'],['move','turtle','crab'],['pair',2,'boat'],['give',1,'whale'],['draw']],
- mixed:[['en','tap',1,'cow'],['de','same','leaf','flower'],['it','give',2,'apple'],['fr','choose','frog','duck'],['es','clap',3,'boat'],['en','more',1,'ball'],['de','pair',2,'acorn'],['it','peek',3,'pear'],['fr','colour',2,'butterfly'],['es','move','turtle','crab'],['en','give',1,'car'],['de','tap',2,'squirrel'],['it','same','banana','pear'],['fr','choose','hand','foot'],['es','pair',3,'fish'],['en','peek',2,'cat'],['de','more',1,'hedgehog'],['it','draw']],
+ en:[['tap',3,'cow'],['choose','cow','pig','horse','sheep'],['give',4,'ball'],['same','cat','dog'],['clap',5,'duck'],['more',4,'bear'],['move','rabbit','duck'],['colour',6,'car'],['peek',7,'pig'],['choose','hand','foot'],['pair',8,'cup'],['draw']],
+ de:[['tap',4,'hedgehog'],['choose','squirrel','fox'],['give',5,'leaf'],['peek',6,'acorn'],['same','bird','butterfly'],['more',5,'rabbit'],['colour',7,'flower'],['move','deer','rabbit'],['clap',8,'bird'],['choose','ear','nose'],['pair',6,'leaf'],['give',3,'flower'],['tap',10,'squirrel'],['draw']],
+ it:[['give',3,'apple'],['choose','pear','banana','strawberry','orange'],['tap',4,'lemon'],['same','carrot','tomato'],['pair',5,'cup'],['colour',6,'pear'],['more',4,'orange'],['clap',7,'banana'],['peek',8,'strawberry'],['move','cat','dog'],['give',10,'carrot'],['choose','bread','milk'],['draw']],
+ fr:[['tap',3,'snail'],['choose','bee','butterfly','ladybug'],['colour',4,'flower'],['same','frog','fish'],['give',5,'duck'],['peek',6,'bee'],['more',5,'butterfly'],['move','frog','snail'],['clap',7,'frog'],['choose','tree','flower'],['pair',8,'leaf'],['tap',6,'ladybug'],['give',10,'fish'],['same','duck','snail'],['draw']],
+ es:[['tap',4,'whale'],['choose','dolphin','turtle','crab','fish'],['clap',5,'boat'],['give',6,'fish'],['same','crab','octopus'],['more',4,'turtle'],['peek',7,'dolphin'],['colour',8,'octopus'],['move','turtle','crab'],['pair',10,'boat'],['give',6,'whale'],['draw']],
+ mixed:[['en','tap',4,'cow'],['de','same','leaf','flower'],['it','give',5,'apple'],['fr','choose','frog','duck'],['es','clap',6,'boat'],['en','more',4,'ball'],['de','pair',7,'acorn'],['it','peek',8,'pear'],['fr','colour',5,'butterfly'],['es','move','turtle','crab'],['en','give',10,'car'],['de','tap',6,'squirrel'],['it','same','banana','pear'],['fr','choose','hand','foot'],['es','pair',8,'fish'],['en','peek',7,'cat'],['de','more',6,'hedgehog'],['it','draw']],
 };
 const colors=Object.keys(themes);
 const textBlock=(page,title,text)=>({...makeBlock('text',page),title,text});
@@ -58,7 +58,7 @@ export function playPage(book,key,entry,index){
   const [count,id]=values,word=getWord('noun.'+id);if(!word)throw new Error('Missing play concept: '+id);
   page.title+=' · '+(kind==='more'?'':count+' · ')+label(word,lang);
   const block=makeBlock(kind==='more'?'numbers':'count',page);Object.assign(block,{title:page.title,wordIds:[word.id],layoutSeed:hashSeed(key+':'+entry.join(':')+':'+index),showAnswers:kind!=='more'});
-  if(kind==='more')Object.assign(block,{number:1,mode:'more'});else block.count=count;
+  if(kind==='more')Object.assign(block,{number:count,mode:'more'});else block.count=count;
   if(kind==='colour')page.imageStyle='outline';
   // Read the hands-on invitation first; the grid and word/number model follow.
   page.blocks=[prompt,block];
@@ -79,7 +79,7 @@ export function variedLetter(page,index,key){
  const trace=makeBlock('trace',page);trace.case=['upper','both','lower'][(index+offset)%3];
  let task;
  if([0,3,5].includes(variant)){
-  task=makeBlock('count',page);Object.assign(task,{wordIds:[targets[0]],count:1+Math.floor((index+offset)/2)%3,showAnswers:true,layoutSeed:hashSeed(key+':count:'+page.letter),title:tr(variant===5?'clap':variant===3?'colour':'tap')});
+  task=makeBlock('count',page);Object.assign(task,{wordIds:[targets[0]],count:[3,4,5,6,7,8,10][(index+offset)%7],showAnswers:true,layoutSeed:hashSeed(key+':count:'+page.letter),title:tr(variant===5?'clap':variant===3?'colour':'tap')});
   if(variant===3&&targets.every(id=>wordArt(getWord(id)).startsWith('<svg')))page.imageStyle='outline';else if(variant===3)task.title=tr('tap');
  }else if(variant===2){task=makeBlock('draw',page);task.title='';}
  else task=makeBlock('find',page);

@@ -8,7 +8,7 @@ import { GEO_ACTIVITIES, geographyQuestion } from './geography.js';
 export const ACTIVITY_TYPES=['cantons','countries','weekdays','months','clock','leaves','tracks','count','more','sequence','translation','sentence','verb','sort','letter'];
 export const activityKey=type=>({cantons:'cantonsGame',countries:'countriesGame',weekdays:'weekdaysGame',months:'monthsGame',clock:'clockGame',leaves:'leavesGame',tracks:'tracksGame',count:'countGame',more:'moreGame',sequence:'sequenceGame',translation:'translationGame',sentence:'sentenceGame',verb:'verbGame',sort:'sortGame',letter:'letterGame'})[type];
 export function freePracticePage(lang,letter='A'){return {language:lang,languages:[lang,...Object.keys(LANGUAGES).filter(l=>l!==lang)],letter,blocks:[],imageStyle:'color'};}
-export function questionFor(type,{page,book,lang=page.language,targetLang=page.languages.find(l=>l!==lang),scope='all',index=0,seed=1,sceneId='',verbId='',maxNumber=5,wordId='noun.apple',natureGroup='all',natureClue='all',calendarMode='after',clockLevel='hours',geoContinent='all'}={}){
+export function questionFor(type,{page,book,lang=page.language,targetLang=page.languages.find(l=>l!==lang),scope='all',index=0,seed=1,sceneId='',verbId='',maxNumber=10,wordId='noun.apple',natureGroup='all',natureClue='all',calendarMode='after',clockLevel='hours',geoContinent='all'}={}){
   if(GEO_ACTIVITIES.includes(type))return geographyQuestion(type,{lang,index,seed,geoContinent});
   if(TIME_ACTIVITIES.includes(type))return timeQuestion(type,{lang,index,seed,calendarMode,clockLevel});
   if(['leaves','tracks'].includes(type))return natureQuestion(type,{lang,index,seed,natureGroup,natureClue});
@@ -59,4 +59,4 @@ export function isCorrect(question,answer){
   if(question.type==='sentence')return answer.map(token=>token.text).join(' ')===question.answer;
   return answer===question.answer;
 }
-export function practiceDefaults(page){return {type:null,index:0,score:0,seed:Math.floor(Math.random()*10000),lang:page.language,targetLang:page.languages.find(l=>l!==page.language)||'',scope:'all',verbId:'verb.eat',sceneId:'',maxNumber:5,wordId:'noun.apple',natureGroup:'all',natureClue:'all',calendarMode:'after',clockLevel:'hours',geoContinent:'all',globeLon:0,globeLat:0,globeZoom:1,selected:[],feedback:null,solved:false};}
+export function practiceDefaults(page){return {type:null,index:0,score:0,seed:Math.floor(Math.random()*10000),lang:page.language,targetLang:page.languages.find(l=>l!==page.language)||'',scope:'all',verbId:'verb.eat',sceneId:'',maxNumber:10,wordId:'noun.apple',natureGroup:'all',natureClue:'all',calendarMode:'after',clockLevel:'hours',geoContinent:'all',globeLon:0,globeLat:0,globeZoom:1,selected:[],feedback:null,solved:false};}

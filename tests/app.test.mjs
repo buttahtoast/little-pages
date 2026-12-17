@@ -231,7 +231,7 @@ test('Contractions offer their constituent base words and remain keyboard-closea
   assert.equal(h.nodes.get('#app').inert,false);assert.equal(JSON.stringify(h.api.store.state),before);
 });
 test('Parent UI language changes independently of the learning content',()=>{
-  const h=appHarness();h.api.actions.editor();h.events.change({target:{id:'ui-language',value:'fr',dataset:{}}});assert.equal(h.api.store.state.uiLocale,'fr');assert.equal(h.api.store.page.language,'en');assert.equal(h.window.localStorage.getItem(STORAGE_KEY).includes('"uiLocale":"fr"'),true);assert.match(h.nodes.get('#app').innerHTML,/Mes livres/);assert.match(h.nodes.get('#app').innerHTML,/Let’s discover A!/);
+  const h=appHarness();h.api.actions.editor();h.events.change({target:{id:'ui-language',value:'fr',dataset:{}}});assert.equal(h.api.store.state.uiLocale,'fr');assert.equal(h.api.store.page.language,'en');assert.equal(h.window.localStorage.getItem(STORAGE_KEY).includes('"uiLocale":"fr"'),true);assert.match(h.nodes.get('#app').innerHTML,/Mes livres/);assert.match(h.nodes.get('#app').innerHTML,/Let’s write A/);assert.match(h.nodes.get('#app').innerHTML,/<h1 class="hero-letter">A<span>a<\/span><\/h1>/);
 });
 test('A new German book starts with German letter words and a German vocabulary filter',()=>{
   const h=appHarness();h.api.actions['new-book']();h.submit('book-form',{title:'Meine Welt',language:'de',languages:['de','it','fr','es'],childName:'Sam',paper:'a4'});assert.equal(h.api.store.book.title,'Meine Welt');assert.equal(h.api.store.page.language,'de');assert.equal(h.api.store.page.blocks[1].wordIds[0],'noun.apple');assert.equal(h.api.ui.catalogFilter.lang,'de');assert.match(h.nodes.get('#app').innerHTML,/Apfel/);
